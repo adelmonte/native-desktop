@@ -60,21 +60,24 @@ function display_bottom_bar --description 'Display the bottom status bar'
     set -l uptime $__bottom_bar_uptime_cache
     
     # Updates - file cache shared by all shells (native list takes ~300ms), recounted
-    # in the background whenever native's database or repo lists are newer than it
+    # in the background whenever native's database or repo lists are newer than it.
+    # No segment while there is no count: the first shell, or no repo to ask
     set -l updates_file "$HOME/.cache/fish/native_upgradable"
-    set -l updates "Checking..."
+    set -l updates
     test -f "$updates_file"; and read updates < "$updates_file"
     set -l native_mtimes (path mtime /var/lib/native/native.db /var/cache/native/repos/*)
     if not test -f "$updates_file"; or test (math "max("(string join , -- $native_mtimes 0)")") -gt (path mtime "$updates_file")
         command mkdir -p (path dirname "$updates_file")
-        fish -c "
+        # setsid leaves it to init, which reaps it; as fish's own child it stays
+        # a zombie until the next command
+        command setsid --fork fish -c "
             if set -l upgradable (command native list --upgradable 2>/dev/null)
                 count \$upgradable > '$updates_file.$fish_pid'
             else
-                echo Unknown > '$updates_file.$fish_pid'
+                echo > '$updates_file.$fish_pid'
             end
             command mv '$updates_file.$fish_pid' '$updates_file'
-        " &; disown >/dev/null 2>&1
+        " >/dev/null 2>&1
     end
     
     # Battery - 10s cache with icon lookup; empty on machines without one
@@ -117,7 +120,7 @@ function display_bottom_bar --description 'Display the bottom status bar'
     # Private IP - 30s cache, faster extraction
     if not set -q __bottom_bar_private_ip_cache; or test (math $now - $__bottom_bar_private_ip_time) -gt 30
         set -l private_ip (command ip -4 -o addr show scope global 2>/dev/null | string match -rg '^\S+\s+\S+\s+\S+\s+([^/\s]+)')[1]
-        test -z "$private_ip"; and set private_ip "Unknown"
+        test -z "$private_ip"; and set private_ip Offline
         set -g __bottom_bar_private_ip_cache $private_ip
         set -g __bottom_bar_private_ip_time $now
     end
@@ -128,7 +131,8 @@ function display_bottom_bar --description 'Display the bottom status bar'
     echo -en "\033[s\033[?7l\033[$lines;0H\033[K$bg"
     
     # One segment each: icon colour, icon, text. Backgrounds alternate.
-    set -l segments ED6B72 󰚰 "$updates"
+    set -l segments
+    test -n "$updates"; and set -a segments ED6B72 󰚰 "$updates"
     test -n "$battery"; and set -a segments E89B6B "$battery_icon" "$battery"
     set -a segments EACB8B 󰃭 "$date" 9BCA96 󰅐 "$uptime" 81A1C1 󰩟 "$private_ip"
 

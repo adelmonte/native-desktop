@@ -140,8 +140,12 @@ end
 #═══════════════════════════════════════════════════════════════════════════
 # DIRECTORY AND PWD MANAGEMENT
 #═══════════════════════════════════════════════════════════════════════════
+# A new user has no ~/.cache yet, and the bottom bar and the lines below write there
+test -d ~/.cache; or command mkdir -p ~/.cache
+
 # Restore last directory when shell starts (skip if launched from file manager)
 if test "$PWD" = "$HOME"; and not set -q FROM_FILEMANAGER
+    and test -f ~/.cache/last_dir
     and read -l last_dir < ~/.cache/last_dir 2>/dev/null
     and test -d "$last_dir"
     cd $last_dir
