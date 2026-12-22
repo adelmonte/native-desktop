@@ -1,0 +1,7 @@
+submenu = "Convert"
+mime = ["image/webp"]
+
+[[action]]
+label = "Convert to PNG"
+icon = "image"
+command = "ffmpeg -i %f %f.png"

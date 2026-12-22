@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Network
+Comment=Wi-Fi, Ethernet and VPN
+TryExec=network-tui
+Exec=terminal --app-id network-tui network-tui
+Icon=preferences-system-network
+Terminal=false
+Categories=Settings;Network;

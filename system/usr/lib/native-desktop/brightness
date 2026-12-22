@@ -1,0 +1,36 @@
+#!/bin/bash
+# Usage: brightness [up|down] [PERCENT]
+# The first backlight there is; does nothing on machines without one.
+
+STEP_PCT="${2:-1}"
+ICONS=/usr/share/native-desktop/icons
+
+for BACKLIGHT in /sys/class/backlight/*; do break; done
+[[ -w $BACKLIGHT/brightness ]] || exit 0
+read -r MAX < "$BACKLIGHT/max_brightness"
+read -r NOW < "$BACKLIGHT/brightness"
+
+# At least one step of the hardware, and never quite off
+STEP=$((MAX * STEP_PCT / 100))
+((STEP > 0)) || STEP=1
+MIN=$((MAX / 100))
+((MIN > 0)) || MIN=1
+
+case "$1" in
+    up) NEW=$((NOW + STEP > MAX ? MAX : NOW + STEP)) ;;
+    down) NEW=$((NOW - STEP < MIN ? MIN : NOW - STEP)) ;;
+    *)
+        echo "Usage: $0 [up|down] [PERCENT]"
+        exit 1
+        ;;
+esac
+echo "$NEW" > "$BACKLIGHT/brightness"
+
+PERCENT=$((NEW * 100 / MAX))
+if ((PERCENT == 0)); then ICON=off
+elif ((PERCENT < 33)); then ICON=low
+elif ((PERCENT < 67)); then ICON=medium
+else ICON=high
+fi
+
+/usr/lib/native-desktop/notify "Screen Brightness" "$ICONS/display-brightness-$ICON-symbolic.svg" brightness "$PERCENT" Brightness "$PERCENT%"

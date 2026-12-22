@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Packages
+Comment=Install, remove and update packages
+TryExec=native-tui
+Exec=terminal --app-id native-tui native-tui
+Icon=system-software-install
+Terminal=false
+Categories=System;PackageManager;

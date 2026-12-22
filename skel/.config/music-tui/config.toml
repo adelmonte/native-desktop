@@ -1,0 +1,27 @@
+# music-tui configuration. The music folder is ~/Music unless music_dir says otherwise.
+
+[theme]
+accent = "cyan"         # highlights, focused borders, progress & volume
+selection_fg = "black"  # text drawn on the accent background
+border = "darkgray"     # unfocused panel borders
+dim = "darkgray"        # years, track numbers, hints
+muted = "gray"          # artist subtext, status line
+
+[playback]
+gapless_fade_secs = 2.5
+keep_going = false
+
+[ui]
+big_transport_icons = true
+cache_all_art = true
+sort_articles = true
+show_album_thumbnails = true
+show_playlists_tab = false
+show_queue = false
+shared_search = false
+vim_keys = false
+show_hints = false
+
+[layout]
+columns = [21, 20, 59]
+queue_pct = 28

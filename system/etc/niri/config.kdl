@@ -1,0 +1,496 @@
+// niri as native-desktop sets it up, for every user without a config of their own.
+// To change something, make ~/.config/niri/config.kdl with this line and your
+// changes below it; what you write there wins:
+//     include "/etc/niri/config.kdl"
+// https://niri-wm.github.io/niri/
+
+// Everything else that starts with the session is a user service:
+// svctrl lists them.
+spawn-at-startup "supervisor" "--user" "--exit-with-compositor"
+
+switch-events {
+    lid-close { spawn "sh" "-c" "pgrep -x screenlock > /dev/null || screenlock -d; sudo -n session-daemon suspend"; }
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+// Screens: niri picks each one's mode and scale. `niri msg outputs` names them.
+//output "eDP-1" {
+//    mode "2880x1800"
+//    scale 1.5
+//}
+
+cursor {
+    xcursor-theme "Adwaita"
+    xcursor-size 30
+}
+
+animations {
+	window-open {
+		duration-ms 150
+		curve "ease-out-cubic"
+		custom-shader r"
+		    vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+		        float p = niri_clamped_progress;
+		        vec2 uv = coords_geo.xy;
+
+		        // Expand from 80% — large enough delta to read clearly
+		        float scale = 0.80 + 0.20 * p;
+		        float rise  = (1.0 - p) * 0.04;
+
+		        vec2 centered_uv = (uv - 0.5) / scale + 0.5;
+		        centered_uv.y -= rise;
+
+		        if (centered_uv.x < 0.0 || centered_uv.x > 1.0 ||
+		            centered_uv.y < 0.0 || centered_uv.y > 1.0)
+		            return vec4(0.0);
+
+		        vec3 tex_coords = niri_geo_to_tex * vec3(centered_uv, 1.0);
+		        vec4 color = texture2D(niri_tex, tex_coords.st);
+
+		        float alpha = smoothstep(0.0, 0.5, p);
+
+		        // Luminance bloom on entry, gone by 25% through animation
+		        float bloom = max(0.0, 1.0 - p * 4.0) * 0.12;
+		        color.rgb += color.rgb * bloom;
+
+		        return color * alpha;
+		    }
+		"
+	}
+
+	window-close {
+		duration-ms 140
+		curve "ease-out-quad"
+		custom-shader r"
+		    vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+		        float p = niri_clamped_progress;
+
+		        vec2 uv = coords_geo.xy;
+
+		        // Shrink toward center, slight upward drift — moves from frame one
+		        float scale = 1.0 - 0.10 * p;
+		        float rise  = p * 0.03;
+
+		        vec2 centered_uv = (uv - 0.5) / scale + 0.5;
+		        centered_uv.y += rise;
+
+		        if (centered_uv.x < 0.0 || centered_uv.x > 1.0 ||
+		            centered_uv.y < 0.0 || centered_uv.y > 1.0)
+		            return vec4(0.0);
+
+		        vec3 tex_coords = niri_geo_to_tex * vec3(centered_uv, 1.0);
+		        vec4 color = texture2D(niri_tex, tex_coords.st);
+
+		        // Fade starts immediately, fully gone slightly before the end
+		        float alpha = 1.0 - smoothstep(0.0, 0.85, p);
+		        return color * alpha;
+		    }
+		"
+	}
+
+	// Critically damped, no bounce
+	horizontal-view-movement {
+		spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+	}
+
+	workspace-switch {
+		spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+	}
+
+	window-movement {
+		spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+	}
+
+	window-resize {
+		spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+	}
+
+	overview-open-close {
+		spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+	}
+
+	config-notification-open-close {
+		spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
+	}
+}
+
+input {
+    keyboard {
+        xkb {
+        }
+        numlock
+        repeat-delay 250
+        repeat-rate 40
+    }
+
+//    warp-mouse-to-focus mode="center-xy-always"
+
+    touchpad {
+        tap
+        click-method "clickfinger"
+        accel-speed 0.3
+    }
+
+    // Focus follows cursor
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+environment {
+    // Default terminal for programs that read $TERMINAL
+    TERMINAL "terminal"
+
+    // Login bash 5.3 exports the tty size; unset so ncurses apps read the real window size
+    LINES null
+    COLUMNS null
+}
+
+// Matching Overview Wallpaper
+layer-rule {
+    place-within-backdrop true
+
+    background-effect {
+        xray false
+    }
+}
+
+blur {
+    passes 1
+    offset 1
+}
+
+layer-rule {
+    match namespace="^panel$"
+
+    background-effect {
+        blur true
+    }
+}
+
+// Disable the workspace shadows in the overview (ugly)
+overview {
+    workspace-shadow {
+        off
+    }
+	    zoom 0.4
+}
+
+layout {
+
+//    struts {
+//        left 10
+//        right 10
+//    }
+
+    gaps 15
+
+    background-color "transparent"
+
+    default-column-width { proportion 0.5; }
+
+    center-focused-column "never"
+
+//    always-center-single-column
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+
+    preset-window-heights {
+        proportion 0.5
+        proportion 1.0
+    }
+
+    focus-ring {
+        width 0
+		off
+//        active-color "#81a1c1"    // Nord blue
+		active-gradient from="#bf616a" to="#8fbcbb" angle=90 in="oklch longer hue"
+        inactive-color "#4c566a"   // Nord gray
+    }
+
+    border {
+    width 3
+	active-color "#81a1c1"
+//    inactive-color "#4c566a"   // Nord gray
+//	active-gradient from="#81a1c1" to="#81a1c1" angle=90 in="oklch longer hue"
+    }
+
+    shadow {
+		on
+		softness 15              // Increased from 10 - makes glow more blurred/diffused
+		spread 1                 // Increased from 3 - makes glow extend further
+		offset x=0 y=0
+//		color "bf616a"        // Changed to Nord blue (was dark blue-black) - ACTIVE window glow
+		color "81a1c1"
+		inactive-color "#0d0d2633"  // ADDED - subtle shadow for inactive windows
+		draw-behind-window false
+    }
+}
+
+binds {
+    // ============ HELP & QUIT ============
+    Mod+Shift+Slash { show-hotkey-overlay; }
+    Ctrl+Alt+Delete { quit; }
+
+    // ============ APP LAUNCHERS ============
+    
+    // Super -> Menu
+
+    Super+Space { spawn "launcher"; }
+    
+    // Ctrl+Shift+D -> file-browser-tui
+    Ctrl+Shift+D { spawn "file-browser-tui-terminal"; }
+    
+    // Ctrl+Shift+E -> Emoji picker
+    Ctrl+Shift+E { spawn "emoji"; }
+    
+    // Ctrl+Shift+S -> Terminal
+    Ctrl+Shift+S { spawn "terminal"; }
+    
+    // Ctrl+Shift+X -> natvim in CUA mode on a new file
+    Ctrl+Shift+X { spawn "terminal" "--app-id" "natvim" "natvim" "--cua" "--new"; }
+    
+    // Ctrl+Shift+A -> native-tui, the package manager
+	Ctrl+Shift+A { spawn "terminal" "--title" "native" "native-tui"; }
+    
+    // Ctrl+Shift+Z -> nattop
+    Ctrl+Shift+Z { spawn "terminal" "nattop"; }
+    
+    // Super+P -> Music
+    Super+P { spawn "terminal" "--app-id=music-tui" "music-tui"; }
+    
+    // Super+L -> Lock
+    Super+L { spawn "screenlock"; }
+    
+    // Ctrl+Alt+X -> xkill equivalent
+	Ctrl+Alt+X { spawn "sh" "-c" "id=$(niri msg pick-window | grep '^Window ID' | cut -d' ' -f3 | tr -d ':'); [ -n \"$id\" ] && niri msg action close-window --id \"$id\""; }
+    
+    // ============ MEDIA CONTROLS ============
+    
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "/usr/lib/native-desktop/volume" "up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "/usr/lib/native-desktop/volume" "down"; }
+    XF86AudioMute allow-when-locked=true { spawn "/usr/lib/native-desktop/volume" "mute"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "/usr/lib/native-desktop/mic-mute" "toggle"; }
+
+    XF86MonBrightnessUp allow-when-locked=true { spawn "/usr/lib/native-desktop/brightness" "up" "5"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "/usr/lib/native-desktop/brightness" "down" "5"; }
+    
+
+    Alt+P allow-when-locked=true { spawn "music-tui" "--play-pause"; }
+    Alt+Right allow-when-locked=true { spawn "music-tui" "--next"; }
+    Alt+Left allow-when-locked=true { spawn "music-tui" "--previous"; }
+    Alt+Semicolon allow-when-locked=true { spawn "music-tui" "--volume-down"; }
+    Alt+Apostrophe allow-when-locked=true { spawn "music-tui" "--volume-up"; }
+    
+    // ============ SCREENSHOTS ============
+    
+    Print { screenshot show-pointer=false; }
+    
+    // ============ WINDOW MANAGEMENT ============
+    
+    // Super+Left -> Tile left
+    Super+Left { set-column-width "50%"; }
+    
+    // Super+Right -> Tile right  
+    Super+Right { set-column-width "50%"; }
+    
+    // Super+Up -> Maximize
+    Super+Up { maximize-column; }
+    
+    // Super+Down -> Minimize (hiding window)
+    Super+Down { maximize-window-to-edges; }
+    
+    // Alt+F11 -> Fullscreen
+    Alt+F11 { fullscreen-window; }
+    
+    // Ctrl+Shift+Q -> Close window
+    Ctrl+Shift+Q repeat=false { close-window; }
+    
+    // Ctrl+Alt+D -> Display Blank
+    Ctrl+Alt+D { power-off-monitors; }
+
+    // Ctrl+Alt+B -> Toggle laptop screen
+    Ctrl+Alt+B { spawn "/usr/lib/native-desktop/laptop-screen"; }
+    
+    // ============ WORKSPACE SWITCHING ============
+    
+    // Super+1, Super+2
+    Super+1 { focus-workspace 1; }
+    Super+2 { focus-workspace 2; }
+    
+    // ============ WINDOW SWITCHING ============
+
+    // Alt+Y -> Overview
+    Alt+Y { toggle-overview; }
+
+    // Alt+Tab -> Forward
+	Alt+Tab { focus-column-right-or-first; }
+    
+    // Shift+Alt+Tab -> Previous
+    Shift+Alt+Tab { focus-column-left-or-last; }
+
+	Mod+Shift+K { consume-window-into-column; }
+	Mod+Shift+J { expel-window-from-column; }
+
+    // ============ FOCUS MOVEMENT ============
+    
+    Ctrl+Alt+Left  { focus-column-left; }
+    Ctrl+Alt+Right { focus-column-right; }
+    Ctrl+Alt+Up    { focus-window-up; }
+    Ctrl+Alt+Down  { focus-window-down; }
+    
+//    Ctrl+Alt+H { focus-column-left; }
+//    Ctrl+Alt+L { focus-column-right; }
+//    Ctrl+Alt+K { focus-window-up; }
+//    Ctrl+Alt+J { focus-window-down; }
+    
+    // ============ MOVE WINDOWS ============
+    
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Ctrl+Shift+Up    { move-window-up; }
+    Ctrl+Shift+Down  { move-window-down; }
+    
+    // ============ WORKSPACE NAVIGATION ============
+    
+    Mod+Page_Down { focus-workspace-down; }
+    Mod+Page_Up { focus-workspace-up; }
+    Mod+U { focus-workspace-down; }
+    Mod+I { focus-workspace-up; }
+    
+    Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
+    Mod+Ctrl+Page_Up { move-column-to-workspace-up; }
+    
+    // ============ COLUMN ADJUSTMENTS ============
+    
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-window-height; }
+    
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+    
+    // ============ FLOATING ============
+    
+    Mod+V { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    
+    // ============ MISC ============
+    
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Alt+Backslash { center-column; }
+    Mod+W { toggle-column-tabbed-display; }
+    
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    
+}
+
+prefer-no-csd
+
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+window-rule {
+    geometry-corner-radius 8 8 0 0
+}
+
+window-rule {
+    match is-floating=true
+    geometry-corner-radius 8 8 8 8
+}
+
+window-rule {
+       match app-id=r"(?i).*firefox.*"
+       open-maximized true
+       draw-border-with-background false
+       background-effect {
+           blur true
+       }
+}
+
+window-rule {
+	match app-id="wpad"
+    min-width 100
+    max-width 250
+    opacity 0.9
+}
+
+window-rule {
+	match app-id="mpv"   
+    open-maximized false
+    opacity 1.0
+}
+
+window-rule {
+	match app-id="terminal"
+	match app-id="natvim"
+    open-maximized false
+}
+
+window-rule {
+	match app-id="file-browser-tui"
+    open-maximized false
+    tiled-state true
+}
+
+window-rule {
+    match app-id="music-tui"
+    open-maximized true
+}
+
+window-rule {
+    match app-id="emoji"
+    open-floating true
+}
+
+window-rule {
+    match app-id="xdg-desktop-portal-tui"
+    open-floating true
+    opacity 1.0
+    default-window-height { proportion 0.7; }
+    default-column-width { proportion 0.8; }
+}
+
+window-rule {
+    match app-id="launcher"
+    draw-border-with-background false
+    background-effect {
+        blur true
+        noise 0.05
+		xray false
+    }
+    open-floating true
+    opacity 1.0
+    default-window-height { fixed 430; }
+    default-column-width { fixed 205; }
+    default-floating-position x=0 y=0 relative-to="bottom-left"
+    geometry-corner-radius 0 8 0 0
+}
+
+window-rule {
+    match app-id="simplecal"
+    open-floating true
+    opacity 1.0
+    default-floating-position x=0 y=0 relative-to="bottom-right"
+    geometry-corner-radius 8 0 0 0
+}
+
+// Disable the hot corners.
+gestures {
+    hot-corners {
+        off
+    }
+}

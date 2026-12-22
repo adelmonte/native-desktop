@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Bluetooth
+Comment=Pair and connect devices
+TryExec=bluetooth-tui
+Exec=terminal --app-id bluetooth-tui bluetooth-tui
+Icon=preferences-system-bluetooth
+Terminal=false
+Categories=Settings;

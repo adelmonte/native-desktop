@@ -1,0 +1,22 @@
+default_view = "icons"
+show_hidden = false
+folders_first = true
+show_in_groups = true
+icon_size_idx = 7
+sidebar_w = 24
+terminal_command = "terminal"
+folder_previews = true
+thumbnails = ["images", "svg", "videos", "audio", "ebooks", "documents"]
+
+[sort]
+field = "name"
+ascending = true
+
+[keys]
+new_folder = ["F10", "Alt+F"]
+new_file = ["Ctrl+Alt+F"]
+rename = ["F2", "Alt+R"]
+up = ["Alt+Up", "Shift+Backspace"]
+
+[theme]
+border = "#6b768c"

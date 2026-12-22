@@ -1,0 +1,2 @@
+description = "Dim when idle, lock before sleep"
+run = "idle-daemon"

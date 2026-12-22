@@ -1,0 +1,152 @@
+# terminal configuration
+
+shell = "/usr/bin/fish"
+scrollback-lines = 100000
+enabled-layouts = ["splits", "vertical", "grid", "stack"]
+
+[font]
+family = "JetBrainsMono NF"
+style = "Light"
+bold-style = "Bold"
+italic-style = "Light Italic"
+bold-italic-style = "Bold Italic"
+size = 10.0
+adjust-line-height = -3
+adjust-column-width = -1
+
+[window]
+# Logical pixels: 5, 10 and 0.5 points
+padding = 6.67
+margin = 13.33
+border-width = 0.67
+opacity = 0.6
+background-image = "~/.config/terminal/background.png"   # tiled
+
+[cursor]
+shape = "block"
+blink-interval = 0.6
+blink-ease = true
+trail = 1
+trail-decay = [0.1, 0.2]
+
+[mouse]
+copy-on-select = true
+wheel-scroll-multiplier = 4.0
+touch-scroll-multiplier = 20.0
+focus-follows-mouse = true
+
+[colors]
+foreground = "#D8E1F2"
+background = "#2B3240"
+selection-foreground = "#D8E1F2"
+selection-background = "#BF616A"
+cursor = "#D8E1F2"
+cursor-text = "#111111"
+url = "#9ECBF2"
+active-border = "#9ECBF2"
+inactive-border = "#4C566A"
+bell-border = "#FFB989"
+active-tab-foreground = "#2B3240"
+active-tab-background = "#9ECBF2"
+inactive-tab-foreground = "#D8E1F2"
+inactive-tab-background = "#485B6A"
+tab-bar-background = "#232831"
+
+[colors.palette]
+0 = "#232831"
+1 = "#ED6B72"
+2 = "#9BCA96"
+3 = "#EACB8B"
+4 = "#C796C7"
+5 = "#E89B6B"
+6 = "#81A1C1"
+7 = "#A9AFBC"
+8 = "#8590A6"
+9 = "#FF8A90"
+10 = "#B9EBB4"
+11 = "#FFE9A9"
+12 = "#E5B4E5"
+13 = "#F4B589"
+14 = "#9FC9E0"
+15 = "#F9FBFD"
+16 = "#82B0D6"
+17 = "#AB7967"
+
+[tab-bar]
+edge = "top"
+powerline-style = "slanted"
+activity-symbol = "🐱"
+bell-symbol = "🔔 "
+
+[keys]
+"ctrl+up" = "scroll-page-up"
+"ctrl+down" = "scroll-page-down"
+# Split the window along its longer side, in the same
+# directory or running the same ssh command
+"ctrl+shift+enter" = "launch --location=split --cwd=current"
+# Local splits (don't inherit SSH)
+"ctrl+shift+alt+enter" = "launch --location=split"
+"ctrl+shift+alt+backslash" = "launch --location=vsplit"
+"ctrl+shift+left" = "neighboring-window left"
+"ctrl+shift+right" = "neighboring-window right"
+"ctrl+shift+up" = "neighboring-window up"
+"ctrl+shift+down" = "neighboring-window down"
+"ctrl+shift+bracketright" = "move-window-forward"
+"ctrl+shift+bracketleft" = "move-window-backward"
+"ctrl+shift+h" = "move-window left"
+"ctrl+shift+l" = "move-window right"
+"ctrl+shift+k" = "move-window up"
+"ctrl+shift+j" = "move-window down"
+"ctrl+shift+backslash" = "next-layout"
+"ctrl+shift+alt+right" = "resize-window narrower"
+"ctrl+shift+alt+left" = "resize-window wider"
+"ctrl+shift+alt+up" = "resize-window taller"
+"ctrl+shift+alt+down" = "resize-window shorter"
+"ctrl+home" = "resize-window reset"
+
+# Clicked links: overlays (over the window the link was clicked in), ssh in a
+# new window; http(s) links fall through to xdg-open.
+[[open-actions]]
+protocol = ["ssh"]
+command = ["ssh", "--", "${URL}"]
+window = true
+
+[[open-actions]]
+protocol = ["file"]
+mime = ["inode/directory"]
+command = ["fish", "-c", "cd '${FILE_PATH}'; exec fish"]
+overlay = true
+
+[[open-actions]]
+protocol = ["file"]
+mime = ["audio/mpeg", "audio/mp3", "audio/flac", "audio/x-flac", "audio/wav", "audio/x-wav", "audio/ogg", "audio/x-vorbis+ogg", "application/ogg"]
+command = ["mpv", "--loop-playlist", "--vo=kitty", "--osd-level=3", "--really-quiet", "--", "${FILE_PATH}"]
+overlay = true
+
+[[open-actions]]
+protocol = ["file"]
+mime = ["video/webm", "video/mp4", "video/mpeg", "video/quicktime", "video/x-msvideo", "video/mkv", "video/avi"]
+command = ["mpv", "--vo=kitty", "--really-quiet", "--profile=low-latency", "--", "${FILE_PATH}"]
+overlay = true
+
+[[open-actions]]
+protocol = ["file"]
+mime = ["image/jpeg", "image/png", "image/jpg", "image/gif", "image/webp", "image/bmp"]
+command = ["mpv", "--no-config", "--pause", "--vo=kitty", "--really-quiet", "--vf=scale=1920:1080", "--", "${FILE_PATH}"]
+overlay = true
+
+[[open-actions]]
+protocol = ["file"]
+mime = ["text/*", "application/json", "application/xml"]
+command = ["bat", "--paging=always", "${FILE_PATH}"]
+overlay = true
+
+[[open-actions]]
+protocol = ["file"]
+mime = ["application/pdf", "application/x-pdf"]
+command = ["document-viewer", "--", "${FILE_PATH}"]
+
+[[open-actions]]
+protocol = ["file"]
+command = ["fish", "-c", "bat '${FILE_PATH}'; read"]
+overlay = true

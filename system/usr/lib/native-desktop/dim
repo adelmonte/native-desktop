@@ -1,0 +1,39 @@
+#!/bin/sh
+# Usage: dim dim|restore
+# Dims the screen of a machine running on its battery, for idle-daemon.
+
+for backlight in /sys/class/backlight/*; do break; done
+[ -w "$backlight/brightness" ] || exit 0
+saved="${XDG_RUNTIME_DIR:-/tmp}/native-desktop-brightness"
+
+on_battery() {
+    battery=1
+    for s in /sys/class/power_supply/*; do
+        [ -e "$s/type" ] && [ "$(cat "$s/scope" 2>/dev/null)" != Device ] || continue
+        case "$(cat "$s/type")" in
+            Battery) battery=0 ;;
+            *) [ "$(cat "$s/online" 2>/dev/null)" != 1 ] || return 1 ;;
+        esac
+    done
+    return $battery
+}
+
+case "$1" in
+    dim)
+        on_battery || exit 0
+        read -r max < "$backlight/max_brightness"
+        cat "$backlight/brightness" > "$saved"
+        min=$((max / 100))
+        [ "$min" -ge 1 ] || min=1
+        echo "$min" > "$backlight/brightness"
+        ;;
+    restore)
+        [ -f "$saved" ] || exit 0
+        cat "$saved" > "$backlight/brightness"
+        rm "$saved"
+        ;;
+    *)
+        echo "Usage: $0 dim|restore" >&2
+        exit 1
+        ;;
+esac

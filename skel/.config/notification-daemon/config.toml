@@ -1,0 +1,26 @@
+# notification-daemon configuration. Every key is optional; all of them are in
+# /usr/share/doc/notification-daemon/config.example.toml.
+# Reload with: notification-daemon reload
+
+[popup]
+width = 280
+
+[center]
+position = "bottom-right"
+
+[theme]
+card-padding = [18, 14]
+card-radius = 16
+
+# [sound]
+# file = "~/sounds/ping.oga"
+
+# Rules: regexes on app-name, summary, body, category, desktop-entry; urgency = low|normal|critical.
+# state: normal | transient (popup only) | muted (history only) | ignored
+[[rule]]
+app-name = "^Screen Brightness$"
+state = "transient"
+
+[[rule]]
+app-name = "^(Volume|Mic) Control$"
+state = "transient"

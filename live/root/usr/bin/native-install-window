@@ -1,0 +1,4 @@
+#!/bin/sh
+# native-install in a terminal window that stays open if it fails
+exec terminal --app-id native-install --title "Install native" \
+  sh -c "sudo native-install || { echo; echo 'Press Enter to close.'; read -r _; }"

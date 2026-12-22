@@ -1,0 +1,2 @@
+description = "App launcher"
+run = "launcher --daemon"

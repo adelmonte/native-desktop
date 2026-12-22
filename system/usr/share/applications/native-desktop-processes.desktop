@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Processes
+Comment=Processes and system load
+TryExec=nattop
+Exec=terminal --app-id nattop nattop
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;

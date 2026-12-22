@@ -1,0 +1,6 @@
+mime = ["image/*"]
+
+[[action]]
+label = "Set as Wallpaper"
+icon = "preferences-desktop-wallpaper"
+command = "wallpaper img --transition-type wipe --transition-duration 1 %f"

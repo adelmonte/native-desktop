@@ -1,0 +1,29 @@
+#!/bin/bash
+# Usage: volume [up|down|mute]
+
+STEP=1 # percent
+ICONS=/usr/share/icons/Papirus-Dark/16x16/symbolic/status
+
+case "$1" in
+    up) pactl set-sink-volume @DEFAULT_SINK@ "+$STEP%" ;;
+    down) pactl set-sink-volume @DEFAULT_SINK@ "-$STEP%" ;;
+    mute) pactl set-sink-mute @DEFAULT_SINK@ toggle ;;
+    *)
+        echo "Usage: $0 [up|down|mute]"
+        exit 1
+        ;;
+esac || exit # no output device
+
+VOLUME=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -oP '\d+%' | head -1 | tr -d '%')
+MESSAGE="$VOLUME%"
+if [[ $(pactl get-sink-mute @DEFAULT_SINK@) == *yes* ]]; then
+    ICON=muted MESSAGE=Muted
+elif ((VOLUME == 0)); then ICON=muted
+elif ((VOLUME < 33)); then ICON=low
+elif ((VOLUME < 67)); then ICON=medium
+elif ((VOLUME <= 100)); then ICON=high
+elif ((VOLUME <= 125)); then ICON=high-warning
+else ICON=high-danger
+fi
+
+/usr/lib/native-desktop/notify "Volume Control" "$ICONS/audio-volume-$ICON-symbolic.svg" volume "$VOLUME" Volume "$MESSAGE"

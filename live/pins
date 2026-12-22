@@ -1,0 +1,12 @@
+#!/bin/bash
+# Put "Install native" first in the panel and the launcher of a home:
+#   pins HOME
+set -euo pipefail
+(( $# == 1 )) || { sed -n '2,3p' "$0"; exit 1; }
+panel=$1/.config/panel/config.jsonc favorites=$1/.config/launcher-favorites.json
+
+sed -i -e '0,/^        "launcher",$/s//&\n        "custom\/install",/' \
+  -e '0,/^    "custom\/terminal": {$/s//    "custom\/install": {\n        "format": "<span foreground='"'#a3be8c'"'>󰇚<\/span> Install native",\n        "tooltip": false,\n        "on-click": "native-install-window"\n    },\n&/' "$panel"
+(( $(grep -c 'custom/install' "$panel") == 2 ))
+sed -i '0,/^\[$/s//[\n  "native-install.desktop",/' "$favorites"
+grep -q native-install "$favorites"

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install native
+Comment=Install native on this computer
+Exec=native-install-window
+Icon=system-os-installer
+Terminal=false
+Categories=System;
+Keywords=install;installer;setup;disk;

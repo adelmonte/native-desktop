@@ -1,0 +1,24 @@
+#!/bin/bash
+# Usage: mic-mute [toggle|mute|unmute]
+# Mutes the microphone and keeps the keyboard's mic-mute light in step, if there is one.
+
+LED=/sys/class/leds/platform::micmute/brightness
+
+case "${1:-toggle}" in
+    toggle) pactl set-source-mute @DEFAULT_SOURCE@ toggle ;;
+    mute) pactl set-source-mute @DEFAULT_SOURCE@ 1 ;;
+    unmute) pactl set-source-mute @DEFAULT_SOURCE@ 0 ;;
+    *)
+        echo "Usage: $0 [toggle|mute|unmute]"
+        exit 1
+        ;;
+esac || exit # no microphone
+
+if [[ $(pactl get-source-mute @DEFAULT_SOURCE@) == *yes* ]]; then
+    LIGHT=1 MESSAGE="Microphone Muted" ICON=microphone-sensitivity-muted-symbolic
+else
+    LIGHT=0 MESSAGE="Microphone On" ICON=microphone-sensitivity-high-symbolic
+fi
+[[ ! -w $LED ]] || echo $LIGHT > "$LED"
+
+/usr/lib/native-desktop/notify "Mic Control" "$ICON" mic "" Microphone "$MESSAGE"

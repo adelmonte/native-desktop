@@ -1,0 +1,13 @@
+# idle-daemon configuration. `idle-daemon check-config` checks it.
+
+before-sleep = "pgrep -x screenlock >/dev/null || screenlock -d"
+
+# Dims a laptop's screen on battery; nothing on other machines.
+[[timeout]]
+seconds = 60
+idle = "/usr/lib/native-desktop/dim dim"
+resume = "/usr/lib/native-desktop/dim restore"
+
+# [[timeout]]
+# seconds = 900
+# idle = "pgrep -x screenlock >/dev/null || screenlock -d"

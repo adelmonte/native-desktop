@@ -1,0 +1,145 @@
+filekinds:
+  normal:
+    foreground: "#D8E1F2"
+  directory:
+    foreground: "#9BCA96"
+    is_bold: true
+  symlink:
+    foreground: "#EACB8B"
+  broken_symlink:
+    foreground: "#ED6B72"
+    background: "#2B3240"
+  executable:
+    foreground: "#ED6B72"
+    is_bold: true
+  mount_point:
+    foreground: "#C796C7"
+    is_bold: true
+  device:
+    foreground: "#FFE9A9"
+    is_bold: true
+  fifo:
+    foreground: "#FFB989"
+  socket:
+    foreground: "#E5B4E5"
+  special:
+    foreground: "#FFE9A9"
+  hidden:
+    foreground: "#A9AFBC"
+
+perms:
+  user_read:
+    foreground: "#9BCA96"
+  user_write:
+    foreground: "#EACB8B"
+  user_execute:
+    foreground: "#9ECBF2"
+  group_read:
+    foreground: "#E89B6B"
+  group_write:
+    foreground: "#FFB989"
+  group_execute:
+    foreground: "#E89B6B"
+  other_read:
+    foreground: "#C796C7"
+  other_write:
+    foreground: "#E5B4E5"
+  other_execute:
+    foreground: "#C796C7"
+  setuid:
+    foreground: "#ED6B72"
+    is_bold: true
+  setgid:
+    foreground: "#E89B6B"
+    is_bold: true
+  sticky:
+    foreground: "#9ECBF2"
+    is_bold: true
+  sticky_other_writable:
+    foreground: "#ED6B72"
+    is_bold: true
+
+size:
+  number_byte:
+    foreground: "#A9AFBC"
+  number_kilo:
+    foreground: "#81A1C1"
+  number_mega:
+    foreground: "#9ECBF2"
+  number_giga:
+    foreground: "#9BCA96"
+  number_huge:
+    foreground: "#C796C7"
+  unit_byte:
+    foreground: "#A9AFBC"
+  unit_kilo:
+    foreground: "#A9AFBC"
+  unit_mega:
+    foreground: "#A9AFBC"
+  unit_giga:
+    foreground: "#A9AFBC"
+  unit_huge:
+    foreground: "#A9AFBC"
+
+users:
+  user_you:
+    foreground: "#EACB8B"
+    is_bold: true
+  user_root:
+    foreground: "#ED6B72"
+    is_bold: true
+  user_other:
+    foreground: "#D8E1F2"
+  group_yours:
+    foreground: "#EACB8B"
+  group_other:
+    foreground: "#D8E1F2"
+
+file_type:
+  image:
+    foreground: "#C796C7"
+  video:
+    foreground: "#FF8A90"
+  music:
+    foreground: "#88C0D0"
+  crypto:
+    foreground: "#B9EBB4"
+    is_bold: true
+  document:
+    foreground: "#9ECBF2"
+  compressed:
+    foreground: "#E89B6B"
+  temp:
+    foreground: "#A9AFBC"
+  compiled:
+    foreground: "#EACB8B"
+  build:
+    foreground: "#FFB989"
+  source:
+    foreground: "#82B0D6"
+
+git:
+  new:
+    foreground: "#9BCA96"
+  modified:
+    foreground: "#EACB8B"
+  deleted:
+    foreground: "#ED6B72"
+  renamed:
+    foreground: "#81A1C1"
+  typechange:
+    foreground: "#C796C7"
+  ignored:
+    foreground: "#A9AFBC"
+  conflicted:
+    foreground: "#FF8A90"
+
+date:
+  foreground: "#D8E1F2"
+
+header:
+  foreground: "#9ECBF2"
+  is_bold: true
+
+octal:
+  foreground: "#D8E1F2"

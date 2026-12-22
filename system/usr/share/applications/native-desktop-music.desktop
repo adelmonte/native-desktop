@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Music
+Comment=Play music
+TryExec=music-tui
+Exec=terminal --app-id music-tui music-tui
+Icon=multimedia-audio-player
+Terminal=false
+Categories=AudioVideo;Audio;Player;

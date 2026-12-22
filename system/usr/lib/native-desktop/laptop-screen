@@ -1,0 +1,26 @@
+#!/bin/sh
+# Toggle the laptop panel; on a machine without one, screens off until input.
+# Never leaves niri with zero enabled outputs:
+# - panel off            -> turn it on
+# - another output is on -> turn the panel off, and watch: if that output goes away, bring the panel back
+# - panel is the only one -> power-off-monitors (any key/mouse input wakes it)
+
+PANEL=$(niri msg -j outputs | jq -r 'first(keys[] | select(test("^(eDP|LVDS|DSI)-"))) // empty')
+[ -n "$PANEL" ] || exec niri msg action power-off-monitors
+
+panel_on() { niri msg -j outputs | jq -e --arg p "$PANEL" '.[$p].current_mode != null' >/dev/null; }
+others_on() { niri msg -j outputs | jq -e --arg p "$PANEL" '[to_entries[] | select(.key != $p and .value.current_mode != null)] | length > 0' >/dev/null; }
+
+if ! panel_on; then
+    niri msg output "$PANEL" on
+elif others_on; then
+    niri msg output "$PANEL" off
+    (
+        while sleep 2; do
+            panel_on && exit 0
+            others_on || { niri msg output "$PANEL" on; exit 0; }
+        done
+    ) >/dev/null 2>&1 &
+else
+    niri msg action power-off-monitors
+fi

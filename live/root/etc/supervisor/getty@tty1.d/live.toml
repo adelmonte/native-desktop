@@ -1,0 +1,2 @@
+# The first console logs in as live, which starts the desktop. Quitting it starts it again.
+run = "agetty --autologin live --noissue --noclear tty1 38400 linux"

@@ -1,0 +1,2 @@
+description = "Desktop portal backend (plain)"
+run = "/usr/lib/xdg-desktop-portal-plain"

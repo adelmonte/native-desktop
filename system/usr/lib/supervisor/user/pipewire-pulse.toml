@@ -1,0 +1,3 @@
+description = "PulseAudio compatibility for PipeWire"
+run = ["sh", "-c", 'until [ -S "$XDG_RUNTIME_DIR/pipewire-0" ]; do sleep 0.1; done; exec pipewire-pulse']
+needs = ["pipewire"]

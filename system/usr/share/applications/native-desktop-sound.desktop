@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sound
+Comment=Outputs, inputs and volumes
+TryExec=audio-tui
+Exec=terminal --app-id audio-tui audio-tui
+Icon=multimedia-volume-control
+Terminal=false
+Categories=Settings;AudioVideo;Audio;

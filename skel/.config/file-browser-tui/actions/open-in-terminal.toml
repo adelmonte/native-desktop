@@ -1,0 +1,6 @@
+mime = ["inode/directory"]
+
+[[action]]
+label = "Open in Terminal"
+icon = "utilities-terminal"
+command = """sh -c 'FROM_FILEMANAGER=1 setsid -f terminal --directory "$1" >/dev/null 2>&1' sh %f"""

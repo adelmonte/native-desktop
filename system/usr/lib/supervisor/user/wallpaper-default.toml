@@ -1,0 +1,4 @@
+description = "The first wallpaper, until one is chosen"
+run = "/usr/lib/native-desktop/wallpaper-default"
+type = "oneshot"
+needs = ["wallpaper-daemon"]

@@ -1,0 +1,311 @@
+// panel configuration (JSONC). Reloaded automatically when saved.
+// Module reference: /usr/share/doc/panel/README.md
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 28,
+    "spacing": 0,
+    "reload_style_on_change": true,
+    "modules-left": [
+        "launcher",
+        "custom/terminal",
+        "custom/files",
+        "custom/editor",
+        "custom/packages",
+        "niri/workspaces",
+        "custom/separator",
+        "niri/window-buttons"
+    ],
+    "modules-center": [],
+    "modules-right": [
+        "mpris",
+        "bluetooth",
+        "network",
+        "wireplumber#microphone",
+        "wireplumber",
+        "notifications",
+        "clock",
+        "battery"
+    ],
+
+    // App launcher button. Highlighted while the launcher is open (it writes "visible" to its lock file).
+    "launcher": {
+        "format": "󱃲",
+        "tooltip": false,
+        "on-click": "launcher",
+        "state-file": "/tmp/launcher.lock",
+        "active-when": "visible"
+    },
+
+    // Pinned programs: add one here and its name to modules-left.
+    "custom/terminal": {
+        "format": "󰆍",
+        "tooltip-format": "Terminal",
+        "on-click": "terminal"
+    },
+    "custom/files": {
+        "format": "󰉋",
+        "tooltip-format": "Files",
+        "on-click": "file-browser-tui-terminal"
+    },
+    "custom/editor": {
+        "format": "󰏫",
+        "tooltip-format": "Editor",
+        "on-click": "terminal --app-id natvim natvim --cua"
+    },
+    "custom/packages": {
+        "format": "󰏖",
+        "tooltip-format": "Packages",
+        "on-click": "terminal --title native native-tui"
+    },
+
+    // Workspace pies (niri).
+    "niri/workspaces": {
+        "cursor": "default",
+        "ignore_rules": [
+            {
+                "app_id": "wpad"
+            },
+            {
+                "app_id": "launcher"
+            }
+        ],
+        "show_empty_workspace": false,
+        "icon_size": "130%"
+    },
+
+    // Spacer between workspaces and the taskbar.
+    "custom/separator": {
+        "format": " ",
+        "tooltip": false
+    },
+
+    // Taskbar (niri windows).
+    "niri/window-buttons": {
+        "cursor": "default",
+        "only_current_workspace": true,
+        "show_window_titles": true,
+        "title_fade": "right",
+        "button_alignment": "left",
+        "scroll_arrow_left": "",
+        "scroll_arrow_right": "",
+        "icon_size": 18,
+        "icon_spacing": 6,
+        "min_button_width": 10,
+        "max_button_width": 190,
+        "max_taskbar_width": 1920,
+        "fill_available_width": true,
+        "drag_hover_focus": true,
+        "drag_hover_focus_delay": 500,
+        "click_actions": {
+            "left_click_unfocused": "focus-window",
+            "left_click_focused": "maximize-column",
+            "double_click": "maximize-window-to-edges",
+            "right_click_unfocused": "menu",
+            "right_click_focused": "menu",
+            "middle_click_unfocused": "close-window",
+            "middle_click_focused": "close-window",
+            "scroll_up": "none",
+            "scroll_down": "none"
+        },
+        "multi_select_modifier": "ctrl",
+        "multi_select_menu": [
+            {
+                "label": "  Move All Up",
+                "action": "move-to-workspace-up"
+            },
+            {
+                "label": "  Move All Down",
+                "action": "move-to-workspace-down"
+            },
+            {
+                "label": "  Close All",
+                "action": "close-windows"
+            }
+        ],
+        "audio_indicator": {
+            "enabled": true,
+            "playing_icon": "󰕾 ",
+            "muted_icon": "󰖁 ",
+            "clickable": true
+        },
+        "ignore_rules": [
+            {
+                "app_id": "wpad"
+            },
+            {
+                "app_id": "simplecal"
+            },
+            {
+                "app_id": "launcher"
+            },
+            {
+                "app_id": "xdg-desktop-portal-tui"
+            }
+        ],
+        "notifications": {
+            "enabled": true,
+            "use_desktop_entry": true,
+            "use_fuzzy_matching": false,
+            "map_app_ids": {}
+        },
+        "context_menu": [
+            {
+                "label": "  Maximize Column",
+                "action": "maximize-column"
+            },
+            {
+                "label": "  Maximize to Edges",
+                "action": "maximize-window-to-edges"
+            },
+            {
+                "label": "  Center Column",
+                "action": "center-window"
+            },
+            {
+                "label": "󰉩  Toggle Floating",
+                "action": "toggle-window-floating"
+            },
+            {
+                "label": "  Move WS Up",
+                "action": "move-window-to-workspace-up"
+            },
+            {
+                "label": "  Move WS Down",
+                "action": "move-window-to-workspace-down"
+            },
+            {
+                "label": "  Toggle Title",
+                "action": "toggle-title"
+            },
+            {
+                "label": "  Close Window",
+                "action": "close-window"
+            }
+        ]
+    },
+
+    // Now playing (MPRIS), from any player. Hidden unless something is playing or paused.
+    "mpris": {
+        "cursor": "default",
+        "format": "  {}",
+        "max-length": 25,
+        "tooltip": true
+    },
+
+    // Weather needs a free OpenWeatherMap API key. Add "weather" to modules-right and:
+    // "weather": {
+    //     "location": "London,GB",
+    //     "units": "metric",
+    //     "api-key-file": "~/.config/panel/weather.key"
+    // },
+
+    // Hidden without a Bluetooth adapter.
+    "bluetooth": {
+        "cursor": "default",
+        "format": "",
+        "format-no-controller": "",
+        "format-on": "󰂯",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂯",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "terminal --title bluetooth-tui bluetooth-tui",
+        "on-click-right": "rfkill toggle bluetooth"
+    },
+
+    "network": {
+        "cursor": "default",
+        "format-wifi": "{icon} ",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰖪",
+        "format-icons": [
+            "󰤯",
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}\nFrequency: {frequency}MHz",
+        "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}\nSpeed: {bandwidthUpBits} ↑ {bandwidthDownBits} ↓",
+        "tooltip-format-disconnected": "Disconnected",
+        "interval": 5,
+        "on-click": "terminal --title network-tui network-tui"
+    },
+
+    "wireplumber#microphone": {
+        "cursor": "default",
+        "node-type": "Audio/Source",
+        "format": "<span font='10'></span>",
+        "format-muted": "<span font='10'></span> ",
+        "tooltip": true,
+        "tooltip-format": "{volume}%",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+    },
+
+    "wireplumber": {
+        "cursor": "default",
+        "format": "{icon}",
+        "format-icons": {
+            "default": [
+                " ",
+                " ",
+                " "
+            ]
+        },
+        "format-muted": "<span size='12pt'>󰖁</span>",
+        "on-click": "terminal --title audio-tui audio-tui",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 1,
+        "tooltip": true,
+        "tooltip-format": "{volume}%",
+        "smooth-scrolling-threshold": 2.0,
+        "on-scroll-up": "/usr/lib/native-desktop/volume up",
+        "on-scroll-down": "/usr/lib/native-desktop/volume down"
+    },
+
+    // notification-daemon: left click opens the centre, right click toggles do-not-disturb.
+    "notifications": {
+        "cursor": "default",
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󱅫",
+            "none": "󰂚",
+            "dnd-notification": "󱅫",
+            "dnd-none": "󰂛",
+            "inhibited-notification": "󱅫",
+            "inhibited-none": "󰂚",
+            "dnd-inhibited-notification": "󱅫",
+            "dnd-inhibited-none": "󰂛"
+        }
+    },
+
+    // Clock. Click toggles simplecal; the clock stays highlighted while its window is open.
+    "clock": {
+        "cursor": "default",
+        "format": "{:%a %m/%d · %R %Z}",
+        "tooltip": false,
+        "on-click": "simplecal",
+        "on-click-right": "simplecal",
+        "active-app-id": "simplecal"
+    },
+
+    // Battery: colour runs red → yellow → white with charge, bold while plugged in. Click refreshes;
+    // scrolling changes the backlight. Hidden on machines without a battery.
+    "battery": {
+        "cursor": "default",
+        "format": "<span weight='{weight}' foreground='{color}'>{capacity}% {icon}</span> ",
+        "format-icons": {
+            "charging": "󱐋",
+            "plugged": "󰚥",
+            "discharging": ""
+        },
+        "smooth-scrolling-threshold": 2.0,
+        "on-scroll-up": "/usr/lib/native-desktop/brightness up",
+        "on-scroll-down": "/usr/lib/native-desktop/brightness down"
+    }
+}

@@ -1,0 +1,25 @@
+# xdg-desktop-portal-plain configuration, reread whenever it's saved.
+# Every key: /usr/share/doc/xdg-desktop-portal-plain/config.example.toml
+
+# Where questions (permissions, which app to open a file with) are asked.
+# The prompt command is added to the end.
+terminal = ["terminal", "--app-id", "xdg-desktop-portal-plain",
+            "-o", "window.width=600", "-o", "window.height=360"]
+
+[appearance]
+color-scheme = "prefer-dark"     # prefer-dark, prefer-light or default
+
+[lockdown]
+disable-location = true
+
+# Sandboxed GTK apps read these for their theme, icons, cursor and fonts.
+[settings."org.gnome.desktop.interface"]
+icon-theme = "Papirus-Dark"
+cursor-theme = "Adwaita"
+cursor-size = 30
+font-name = "JetBrainsMono Nerd Font 9"
+monospace-font-name = "JetBrainsMono Nerd Font 9"
+accent-color = "blue"
+
+[settings."org.gnome.desktop.wm.preferences"]
+button-layout = ":"

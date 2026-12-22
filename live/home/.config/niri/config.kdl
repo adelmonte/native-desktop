@@ -1,0 +1,16 @@
+include "/etc/niri/config.kdl"
+
+// The live user has no password to unlock with: closing the lid only suspends,
+// and Super+L turns the screens off.
+switch-events {
+    lid-close { spawn "sudo" "-n" "session-daemon" "suspend"; }
+}
+
+binds {
+    Super+L { power-off-monitors; }
+}
+
+window-rule {
+    match app-id="native-install"
+    open-maximized true
+}

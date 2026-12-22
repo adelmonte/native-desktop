@@ -1,0 +1,2 @@
+# Closing the lid suspends (niri's switch-events), and there's nobody to ask for a password.
+%wheel ALL=(root) NOPASSWD: /usr/bin/session-daemon suspend

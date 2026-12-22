@@ -1,0 +1,2 @@
+description = "Keep the clipboard when the copying app closes"
+run = "wl-clip-persist --clipboard regular"

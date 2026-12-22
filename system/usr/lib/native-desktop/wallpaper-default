@@ -1,0 +1,15 @@
+#!/bin/sh
+# Shows the default wallpaper until you choose one; wallpaper-daemon remembers yours.
+# Looks for /usr/share/backgrounds/native/default.*, else fills the screen.
+
+[ -z "$(find "${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-daemon" -type f 2>/dev/null | head -n1)" ] || exit 0
+n=0
+until wallpaper query >/dev/null 2>&1; do
+    n=$((n + 1))
+    [ $n -le 50 ] || exit 1
+    sleep 0.1
+done
+for image in /usr/share/backgrounds/native/default.*; do
+    [ -f "$image" ] && exec wallpaper img --transition-type none "$image"
+done
+exec wallpaper clear 2b3240

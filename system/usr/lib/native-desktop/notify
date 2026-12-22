@@ -1,0 +1,18 @@
+#!/bin/bash
+# Usage: notify APP ICON TAG VALUE SUMMARY BODY
+# Sends a notification over D-Bus (no libnotify). TAG replaces the previous
+# notification with the same tag; VALUE is a 0-100 progress bar, or "" for none.
+
+APP="$1" ICON="$2" TAG="$3" VALUE="$4" SUMMARY="$5" BODY="$6"
+
+q() { local s=${1//\\/\\\\}; printf "'%s'" "${s//\'/\\\'}"; }
+
+HINTS="'x-canonical-private-synchronous': <$(q "$TAG")>"
+[[ -n "$VALUE" ]] && HINTS+=", 'value': <int32 $VALUE>"
+
+gdbus call --session \
+    --dest org.freedesktop.Notifications \
+    --object-path /org/freedesktop/Notifications \
+    --method org.freedesktop.Notifications.Notify \
+    "$(q "$APP")" 0 "$(q "$ICON")" "$(q "$SUMMARY")" "$(q "$BODY")" \
+    "[]" "{$HINTS}" 2000 >/dev/null

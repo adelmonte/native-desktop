@@ -1,0 +1,2 @@
+description = "Notification daemon"
+run = "notification-daemon"

@@ -1,0 +1,12 @@
+submenu = "Convert"
+mime = ["video/*"]
+
+[[action]]
+label = "Convert to webm"
+icon = "video"
+command = "ffmpeg -i %f -y %f.webm"
+
+[[action]]
+label = "Convert to mp4"
+icon = "video"
+command = "ffmpeg -i %f -y %f.mp4"

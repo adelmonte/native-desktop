@@ -1,0 +1,32 @@
+#!/bin/bash
+# Make the live desktop's user in a system native-desktop is installed in. As root:
+#   setup ROOT
+# The user is `live`, without a password, logged in on the first console. The panel
+# and the launcher get "Install native" in front of the other pins.
+set -euo pipefail
+(( $# == 1 )) && [[ -d $1/etc/skel/.config/panel ]] || { sed -n '2,5p' "$0"; exit 1; }
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(realpath "$1") home=$root/home/live
+[[ $root != / ]] || exit 1
+
+cp -rT --no-preserve=ownership "$here/root" "$root"
+chmod 750 "$root/etc/sudoers.d"
+chmod 440 "$root/etc/sudoers.d/live"
+chroot "$root" useradd -m -s /bin/bash -G wheel,audio,video,input live
+chroot "$root" passwd -d live
+sed -i 's/^users = .*/users = ["live"]/' "$root/etc/session-daemon.toml"
+grep -qx 'users = \["live"\]' "$root/etc/session-daemon.toml"
+
+cp -rT --no-preserve=ownership "$here/home" "$home"
+"$here/pins" "$home"
+# No lock before sleep: there is no password.
+sed -i 's/^before-sleep/#&/' "$home/.config/idle-daemon/config.toml"
+cat >> "$home/.bash_profile" <<'EOF'
+
+# Start the desktop at login on the first console.
+if [ "$(tty)" = /dev/tty1 ] && command -v niri >/dev/null; then
+    export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=niri XDG_SESSION_DESKTOP=niri
+    exec bus run niri --session
+fi
+EOF
+chroot "$root" chown -R live: /home/live

@@ -1,0 +1,14 @@
+#!/bin/sh
+# file-browser-tui in a terminal window of its own:
+#   file-browser-tui-terminal [PATH]
+#   file-browser-tui-terminal --kitty --pick FILE   (xdg-desktop-portal-tui --browser)
+[ "$1" != --kitty ] || shift
+export FILE_BROWSER_TUI_KITTY=1
+opts="-o window.padding=0 -o window.margin=0 -o mouse.shift-overrides-grab=false -o keys.ctrl+tab=none -o keys.ctrl+shift+tab=none"
+if [ "$1" = --pick ]; then
+    title=$(sed -n 's/^title = "\(.*\)"$/\1/p' "$2" 2>/dev/null | head -n1)
+    exec terminal --app-id=xdg-desktop-portal-tui $opts ${title:+-T "$title"} -e file-browser-tui --pick "$2"
+fi
+path=$(realpath -- "${1:-$HOME}") || path=$1
+if [ -d "$path" ]; then dir=$path; else dir=$(dirname -- "$path"); fi
+exec terminal --app-id=file-browser-tui $opts -d "$dir" -e file-browser-tui "$path"
