@@ -21,8 +21,9 @@ build() {
 
 package_native-desktop() {
     pkgdesc="native's desktop: niri, panel, launcher and the programs around them"
-    # Not packaged yet, to be added here: xdg-desktop-portal-tui (the file
-    # dialog), secret-service-plain (stored passwords), wpad.
+    # To be added here once they have a release and a package:
+    # xdg-desktop-portal-tui (the file dialog), secret-service-plain (stored
+    # passwords), wpad.
     depends=('native-desktop-defaults' 'native-backgrounds'
              # the session
              'niri' 'mesa' 'session-daemon' 'bus-daemon' 'panel' 'launcher' 'notification-daemon'
@@ -77,11 +78,11 @@ package_native-backgrounds() {
 
 package_native-desktop-firefox() {
     pkgdesc="Firefox in the look of native-desktop, for new profiles (Lepton and native's own rules)"
-    license=('MPL-2.0')
+    license=('MPL-2.0' 'MIT')
     depends=('firefox' 'ttf-jetbrains-mono-nerd')
     cd "native-desktop-$pkgver/firefox"
     install -dm755 "$pkgdir/usr"
     cp -rT --no-preserve=ownership root "$pkgdir/usr"
-    install -Dm644 -t "$pkgdir/usr/share/licenses/native-desktop-firefox" LICENSE
+    install -Dm644 -t "$pkgdir/usr/share/licenses/native-desktop-firefox" LICENSE LICENSE.refined-findbar
     install -Dm644 -t "$pkgdir/usr/share/doc/native-desktop-firefox" NOTICE CREDITS
 }

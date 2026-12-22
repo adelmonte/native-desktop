@@ -9,7 +9,7 @@
 spawn-at-startup "supervisor" "--user" "--exit-with-compositor"
 
 switch-events {
-    lid-close { spawn "sh" "-c" "pgrep -x screenlock > /dev/null || screenlock -d; sudo -n session-daemon suspend"; }
+    lid-close { spawn "/usr/lib/native-desktop/lid-close"; }
 }
 
 hotkey-overlay {
@@ -359,6 +359,10 @@ binds {
     
     // ============ WORKSPACE NAVIGATION ============
     
+    Mod+Ctrl+Left { focus-monitor-left; }
+    Mod+Ctrl+Right { focus-monitor-right; }
+    Mod+Ctrl+Shift+Left { move-column-to-monitor-left; }
+    Mod+Ctrl+Shift+Right { move-column-to-monitor-right; }
     Mod+Page_Down { focus-workspace-down; }
     Mod+Page_Up { focus-workspace-up; }
     Mod+U { focus-workspace-down; }

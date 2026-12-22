@@ -29,6 +29,7 @@ notification-daemon, music-tui, xdg-desktop-portal-plain, GTK's `settings.ini`.
 
 - niri: `~/.config/niri/config.kdl` with `include "/etc/niri/config.kdl"` and your changes below it.
 - fish: `~/.config/fish/` as always; an empty `conf.d/native-desktop.fish` there turns all of this off.
+- more than one screen: Super+Ctrl+Left/Right goes to the next one, with Shift the column comes along.
 - services: `svctrl enable|disable <name>`.
 - wallpaper: `wallpaper img <file>`. The first one is `/usr/share/backgrounds/native/default.*`, or a plain colour without it.
 
@@ -55,4 +56,4 @@ Tag `v<version>`, then next to `package.build`:
 and put its sha256 in `package.build`.
 
 GPL-3.0-or-later. The fish prompt and three plugins are MIT, see `licenses/`.
-`firefox/` is MPL-2.0, see `firefox/NOTICE`.
+`firefox/` is MPL-2.0 and MIT, see `firefox/NOTICE`.

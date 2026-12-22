@@ -38,14 +38,17 @@
         "active-when": "visible"
     },
 
-    // Pinned programs: add one here and its name to modules-left.
+    // Pinned programs: add one here and its name to modules-left. panel only draws
+    // a custom module that has an exec or an interval.
     "custom/terminal": {
         "format": "󰆍",
+        "interval": "once",
         "tooltip-format": "Terminal",
         "on-click": "terminal"
     },
     "custom/files": {
         "format": "󰉋",
+        "interval": "once",
         "tooltip-format": "Files",
         "on-click": "file-browser-tui-terminal"
     },
@@ -59,11 +62,13 @@
     },
     "custom/editor": {
         "format": "󰏫",
+        "interval": "once",
         "tooltip-format": "Editor",
         "on-click": "terminal --app-id natvim natvim --cua"
     },
     "custom/packages": {
         "format": "󰏖",
+        "interval": "once",
         "tooltip-format": "Packages",
         "on-click": "terminal --title native native-tui"
     },

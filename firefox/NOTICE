@@ -11,4 +11,8 @@ From commit d800e21, 2026-10-18 (v8.7.6 and 9 commits), and changed:
   added       native.css, native-desktop's own rules
   left out    everything else
 
-The files added here are under the MPL 2.0 too.
+The find bar in native.css is Refined Findbar, an older build, changed:
+https://github.com/ravindUwU/firefox-refined-findbar, Copyright (c) 2022
+Ravindu Liyanapathirana, under the MIT license (LICENSE.refined-findbar).
+
+The files added here are otherwise under the MPL 2.0 too.

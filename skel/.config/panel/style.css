@@ -66,6 +66,10 @@ image {
     transition: background-color 0.3s ease;
 }
 
+#custom-install {
+    font-size: 10pt;
+}
+
 #custom-terminal:hover,
 #custom-files:hover,
 #custom-firefox:hover,

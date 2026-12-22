@@ -12,7 +12,8 @@
   background-color: transparent !important;
 }
 
-/* Find bar styling */
+/* Find bar: Refined Findbar (https://github.com/ravindUwU/firefox-refined-findbar),
+   Copyright (c) 2022 Ravindu Liyanapathirana, MIT; an older build of it, changed */
 findbar [anonid=findbar-textbox-wrapper] toolbarbutton,
 findbar [anonid=findbar-textbox-wrapper] htmlNs|input,
 findbar checkbox {
@@ -256,11 +257,7 @@ htmlNs|html#main-window #urlbar-container {
   margin-right: 0 !important;
 }
 
-/* Remove Tabs Carrot Dropdown and CSD spacing */
-#alltabs-button {
-  display: none !important;
-}
-
+/* Remove CSD spacing */
 .titlebar-spacer {
   display: none;
 }
@@ -315,10 +312,13 @@ htmlNs|html#main-window #urlbar-container {
   --urlbar-background-border-radius: 5px !important;
 }
 
-/* Hide close button on tabs */
-.tab-close-button {
+/* For tabs without a close button and no list-all-tabs button, take this block out of its comment. */
+/*
+.tab-close-button,
+#alltabs-button {
   display: none !important;
 }
+*/
 
 /* Hide zoom button on tabs */
 #urlbar-zoom-button {

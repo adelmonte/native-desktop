@@ -2,7 +2,7 @@
 # Usage: mic-mute [toggle|mute|unmute]
 # Mutes the microphone and keeps the keyboard's mic-mute light in step, if there is one.
 
-LED=/sys/class/leds/platform::micmute/brightness
+for LED in /sys/class/leds/*:micmute/brightness; do break; done
 
 case "${1:-toggle}" in
     toggle) pactl set-source-mute @DEFAULT_SOURCE@ toggle ;;
