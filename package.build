@@ -51,7 +51,8 @@ package_native-desktop() {
 
 package_native-desktop-defaults() {
     pkgdesc="The settings native-desktop starts with: niri, fish, panel, terminal and more"
-    depends=('fish' 'bash' 'init-sv' 'sudo' 'util-linux' 'glib2' 'libpulse' 'jq' 'sqlite'
+    depends=('fish' 'bash' 'init-sv' 'sudo' 'util-linux' 'glib2' 'gsettings-desktop-schemas'
+             'libpulse' 'jq' 'sqlite'
              # what the shell's commands use
              'eza' 'bat' 'fd' 'fzf' 'gdu' 'ripgrep' 'rgrc' 'tree' 'zoxide' 'doggo' 'mtr'
              # fonts and icons the settings name
