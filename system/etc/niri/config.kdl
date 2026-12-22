@@ -23,7 +23,7 @@ hotkey-overlay {
 //}
 
 cursor {
-    xcursor-theme "Adwaita"
+    xcursor-theme "native-desktop-cursors"
     xcursor-size 30
 }
 

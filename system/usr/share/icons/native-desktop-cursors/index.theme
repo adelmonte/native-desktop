@@ -1,0 +1,4 @@
+# The desktop's cursors: Simp1e where it is installed, else Adwaita.
+[Icon Theme]
+Name=native desktop cursors
+Inherits=Simp1e-Mix-Dark,Adwaita

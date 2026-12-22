@@ -1,7 +1,7 @@
 [org.gnome.desktop.interface]
 color-scheme='prefer-dark'
-icon-theme='Papirus-Dark'
-cursor-theme='Adwaita'
+icon-theme='native-desktop'
+cursor-theme='native-desktop-cursors'
 cursor-size=30
 font-name='JetBrainsMono NF Light 9'
 monospace-font-name='JetBrainsMono Nerd Font 9'

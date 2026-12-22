@@ -1,0 +1,4 @@
+# niri follows only the first theme an index.theme inherits. It looks here after
+# /usr/share/icons, so this is where it finds the cursor when Simp1e isn't installed.
+[Icon Theme]
+Inherits=Adwaita

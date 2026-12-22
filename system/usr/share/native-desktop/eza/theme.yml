@@ -8,7 +8,7 @@ filekinds:
     foreground: "#EACB8B"
   broken_symlink:
     foreground: "#ED6B72"
-    background: "#2B3240"
+    background: "#2E3440"
   executable:
     foreground: "#ED6B72"
     is_bold: true

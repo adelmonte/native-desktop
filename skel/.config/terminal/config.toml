@@ -5,7 +5,7 @@ scrollback-lines = 100000
 enabled-layouts = ["splits", "vertical", "grid", "stack"]
 
 [font]
-family = "JetBrainsMono NF"
+family = "JetBrainsMonoNL NF"
 style = "Light"
 bold-style = "Bold"
 italic-style = "Light Italic"
@@ -37,7 +37,7 @@ focus-follows-mouse = true
 
 [colors]
 foreground = "#D8E1F2"
-background = "#2B3240"
+background = "#2E3440"
 selection-foreground = "#D8E1F2"
 selection-background = "#BF616A"
 cursor = "#D8E1F2"
@@ -46,7 +46,7 @@ url = "#9ECBF2"
 active-border = "#9ECBF2"
 inactive-border = "#4C566A"
 bell-border = "#FFB989"
-active-tab-foreground = "#2B3240"
+active-tab-foreground = "#2E3440"
 active-tab-background = "#9ECBF2"
 inactive-tab-foreground = "#D8E1F2"
 inactive-tab-background = "#485B6A"

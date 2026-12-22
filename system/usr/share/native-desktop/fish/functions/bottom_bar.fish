@@ -37,7 +37,7 @@ function display_bottom_bar --description 'Display the bottom status bar'
         return
     end
     
-    set -l bg (set_color -b 2B3240)
+    set -l bg (set_color -b 2E3440)
     set -l gray1 (set_color -b 485B6A)
     
     set -l separator \uE0BA
@@ -133,7 +133,7 @@ function display_bottom_bar --description 'Display the bottom status bar'
     set -a segments EACB8B 󰃭 "$date" 9BCA96 󰅐 "$uptime" 81A1C1 󰩟 "$private_ip"
 
     set -l bar_content
-    set -l from 2B3240
+    set -l from 2E3440
     set -l to 5A6B7A
     for i in (seq 1 3 (count $segments))
         set -l icon (set_color $segments[$i] -b $to)

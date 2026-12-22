@@ -12,4 +12,4 @@ done
 for image in /usr/share/backgrounds/native/default.*; do
     [ -f "$image" ] && exec wallpaper img --transition-type none "$image"
 done
-exec wallpaper clear 2b3240
+exec wallpaper clear 2e3440

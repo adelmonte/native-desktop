@@ -14,8 +14,8 @@ disable-location = true
 
 # Sandboxed GTK apps read these for their theme, icons, cursor and fonts.
 [settings."org.gnome.desktop.interface"]
-icon-theme = "Papirus-Dark"
-cursor-theme = "Adwaita"
+icon-theme = "native-desktop"
+cursor-theme = "native-desktop-cursors"
 cursor-size = 30
 font-name = "JetBrainsMono Nerd Font 9"
 monospace-font-name = "JetBrainsMono Nerd Font 9"

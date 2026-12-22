@@ -3,10 +3,11 @@
 The desktop of the native distribution: niri, panel, launcher, terminal and the
 programs around them, with the settings they start with.
 
-Four packages come out of `package.build`:
+Five packages come out of `package.build`:
 
 - `native-desktop`: only dependencies, the programs.
 - `native-desktop-defaults`: the settings.
+- `native-desktop-themes`, optional: brings Nordic, Tela and Simp1e in, see Themes.
 - `native-backgrounds`: the wallpapers.
 - `native-desktop-firefox`, optional: Firefox in the look of the desktop.
 
@@ -14,6 +15,8 @@ Four packages come out of `package.build`:
 |-----------|---------|-----|
 | `system/` | `/` | Programs that read a system-wide file. Updates reach everyone who has no file of their own. |
 | `skel/` | `/etc/skel` | Programs that only read `~/.config`. Copied once, when a user is made. |
+| `tiles/` | `/etc/skel/.config/terminal/background.png` | The terminal's background, one period of a honeycomb, rendered at build time. |
+| `themes/` | `/usr/share/glib-2.0/schemas` | The GTK theme's name, only in `native-desktop-themes`. |
 | `firefox/` | `/usr` | The Firefox look, see below. |
 | `live/` | not packaged | The live session: `live/setup ROOT` makes the user `live` in an installed root. |
 
@@ -32,6 +35,15 @@ notification-daemon, music-tui, xdg-desktop-portal-plain, GTK's `settings.ini`.
 - more than one screen: Super+Ctrl+Left/Right goes to the next one, with Shift the column comes along.
 - services: `svctrl enable|disable <name>`.
 - wallpaper: `wallpaper img <file>`. The first one is `/usr/share/backgrounds/native/default.*`, or a plain colour without it.
+
+## Themes
+
+The settings name two themes of the desktop's own, `native-desktop` (icons) and
+`native-desktop-cursors`. They hold no pictures, only what to inherit: Tela
+(`Tela-nord-dark`), then Papirus; Simp1e (`Simp1e-Mix-Dark`), then Adwaita. So installing
+or removing a theme needs no change to a setting; programs pick it up when they start.
+GTK has no such list: `native-desktop-themes` sets `Nordic-bluish-accent`, and without
+that package GTK programs have their own dark look.
 
 ## Firefox
 

@@ -1,0 +1,12 @@
+# The desktop's icons: Tela where it is installed, else Papirus. Holds no
+# pictures of its own; GTK wants a Directories line anyway.
+[Icon Theme]
+Name=native desktop
+Comment=The first installed of Tela, Papirus and Adwaita
+Inherits=Tela-nord-dark,Papirus-Dark,Adwaita,hicolor
+Directories=16x16/apps
+
+[16x16/apps]
+Size=16
+Context=Applications
+Type=Fixed

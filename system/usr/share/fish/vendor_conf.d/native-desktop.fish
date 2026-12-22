@@ -27,7 +27,7 @@ set -gx LS_COLORS (string join ':' \
 
 set -gx FZF_DEFAULT_OPTS "\
   --color=fg:#D8E1F2,fg+:#1D2B34,bg+:#81A1C1,hl:#EACB8B,hl+:#1D2B34 \
-  --color=border:#81A1C1,header:#9FC9E0,gutter:#2B3240 \
+  --color=border:#81A1C1,header:#9FC9E0,gutter:#2E3440 \
   --color=spinner:#9BCA96,info:#A9AFBC,separator:#81A1C1 \
   --color=pointer:#C796C7,marker:#9BCA96,prompt:#81A1C1 \
   --border \

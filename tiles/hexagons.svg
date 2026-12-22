@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="33" height="57" viewBox="0 0 33 57">
+  <!-- One period of a honeycomb of side 19: a hexagon and the edge below it. -->
+  <g opacity="0.85">
+    <rect width="33" height="57" fill="#2E3440"/>
+    <g fill="none" stroke="#434C5E" stroke-width="1.6">
+      <path id="cell" d="M0 9.5 L16.5 0 L33 9.5 V28.5 L16.5 38 L0 28.5 Z M16.5 38 V57"/>
+      <use xlink:href="#cell" y="57"/>
+      <use xlink:href="#cell" y="-57"/>
+    </g>
+  </g>
+</svg>
