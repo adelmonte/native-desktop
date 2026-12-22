@@ -10,6 +10,7 @@
         "launcher",
         "custom/terminal",
         "custom/files",
+        "custom/firefox",
         "custom/editor",
         "custom/packages",
         "niri/workspaces",
@@ -47,6 +48,14 @@
         "format": "󰉋",
         "tooltip-format": "Files",
         "on-click": "file-browser-tui-terminal"
+    },
+    // Only there while Firefox is installed.
+    "custom/firefox": {
+        "format": "󰈹",
+        "exec": "command -v firefox",
+        "interval": 60,
+        "tooltip-format": "Firefox",
+        "on-click": "firefox"
     },
     "custom/editor": {
         "format": "󰏫",

@@ -55,6 +55,7 @@ image {
 /* ─── Pinned programs ─────────────────────────────────────────────────── */
 #custom-terminal,
 #custom-files,
+#custom-firefox,
 #custom-editor,
 #custom-packages,
 #custom-install {
@@ -67,6 +68,7 @@ image {
 
 #custom-terminal:hover,
 #custom-files:hover,
+#custom-firefox:hover,
 #custom-editor:hover,
 #custom-packages:hover,
 #custom-install:hover {

@@ -3,15 +3,18 @@
 The desktop of the native distribution: niri, panel, launcher, terminal and the
 programs around them, with the settings they start with.
 
-Two packages come out of `package.build`:
+Four packages come out of `package.build`:
 
 - `native-desktop`: only dependencies, the programs.
 - `native-desktop-defaults`: the settings.
+- `native-backgrounds`: the wallpapers.
+- `native-desktop-firefox`, optional: Firefox in the look of the desktop.
 
 | Directory | Goes to | For |
 |-----------|---------|-----|
 | `system/` | `/` | Programs that read a system-wide file. Updates reach everyone who has no file of their own. |
 | `skel/` | `/etc/skel` | Programs that only read `~/.config`. Copied once, when a user is made. |
+| `firefox/` | `/usr` | The Firefox look, see below. |
 | `live/` | not packaged | The live session: `live/setup ROOT` makes the user `live` in an installed root. |
 
 System-wide: niri (`/etc/niri/config.kdl`), fish
@@ -29,6 +32,20 @@ notification-daemon, music-tui, xdg-desktop-portal-plain, GTK's `settings.ini`.
 - services: `svctrl enable|disable <name>`.
 - wallpaper: `wallpaper img <file>`. The first one is `/usr/share/backgrounds/native/default.*`, or a plain colour without it.
 
+## Firefox
+
+`native-desktop-firefox` is Lepton with native's own rules in `native.css` on top.
+Firefox's autoconfig (`/usr/lib/firefox/native-desktop-firefox.cfg`) gives a new
+profile, at its first start, a `chrome/` directory with two files that import the
+sheets in `/usr/share/native-desktop-firefox`. Used profiles are left alone.
+
+- Your own rules: below the import in the profile's `chrome/userChrome.css`.
+- Without the look: delete the profile's `chrome/`, or set
+  `toolkit.legacyUserProfileCustomizations.stylesheets` to false in `about:config`.
+- Without the package, the import finds nothing and Firefox looks as it always does.
+- Firefox reads one autoconfig file: a machine with its own `general.config.filename`
+  has to choose.
+
 ## Release
 
 Tag `v<version>`, then next to `package.build`:
@@ -38,3 +55,4 @@ Tag `v<version>`, then next to `package.build`:
 and put its sha256 in `package.build`.
 
 GPL-3.0-or-later. The fish prompt and three plugins are MIT, see `licenses/`.
+`firefox/` is MPL-2.0, see `firefox/NOTICE`.

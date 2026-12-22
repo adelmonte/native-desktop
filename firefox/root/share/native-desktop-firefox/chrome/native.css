@@ -1,0 +1,347 @@
+/* native-desktop's own rules on top of Lepton. MPL-2.0, see NOTICE. */
+
+@namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+@namespace htmlNs url("http://www.w3.org/1999/xhtml");
+
+:root {
+  --tabpanel-background-color: transparent !important;
+  background: transparent !important;
+}
+
+#browser:not(.browser-toolbox-background) {
+  background-color: transparent !important;
+}
+
+/* Find bar styling */
+findbar [anonid=findbar-textbox-wrapper] toolbarbutton,
+findbar [anonid=findbar-textbox-wrapper] htmlNs|input,
+findbar checkbox {
+  border: 1px solid ThreeDShadow;
+}
+
+findbar {
+  position: absolute;
+  grid-area: auto !important;
+  contain: content;
+  border: 1px solid var(--chrome-content-separator-color);
+  right: 18px;
+  top: 18px;
+  transform-origin: top center;
+  border-radius: var(--toolbarbutton-border-radius);
+  animation: 0.1s keyframes-scale-in;
+}
+findbar[hidden] {
+  animation: 0.1s keyframes-scale-out;
+}
+findbar checkbox {
+  margin: 0 !important;
+  padding: 3px 6px;
+  border-radius: var(--toolbarbutton-border-radius);
+  color: var(--button-color);
+  background-color: var(--button-bgcolor);
+}
+findbar checkbox:not(:last-of-type) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+findbar checkbox:not(:first-of-type) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left-width: 0;
+}
+findbar checkbox:hover {
+  background-color: var(--button-hover-bgcolor);
+}
+findbar checkbox:active {
+  background-color: var(--button-active-bgcolor);
+}
+findbar checkbox[checked] {
+  color: var(--button-primary-color);
+  background-color: var(--button-primary-bgcolor);
+}
+findbar checkbox[checked]:hover {
+  background-color: var(--button-primary-hover-bgcolor);
+}
+findbar checkbox[checked]:active {
+  background-color: var(--button-primary-active-bgcolor);
+}
+findbar checkbox:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-inset);
+}
+findbar checkbox .checkbox-check {
+  display: none;
+}
+findbar [anonid=findbar-textbox-wrapper] {
+  margin-inline-end: 8px !important;
+}
+findbar [anonid=findbar-textbox-wrapper] htmlNs|input {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+findbar [anonid=findbar-textbox-wrapper] toolbarbutton {
+  color: var(--button-color);
+  background-color: var(--button-bgcolor);
+  border-width: 1px !important;
+  margin-inline: 0 !important;
+}
+findbar [anonid=findbar-textbox-wrapper] toolbarbutton:last-of-type {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+findbar [anonid=findbar-textbox-wrapper] toolbarbutton:not(:last-of-type) {
+  border-radius: 0 !important;
+  border-right-width: 0 !important;
+}
+findbar .findbar-label {
+  margin: 0 !important;
+  margin-inline-start: 8px !important;
+}
+findbar description.findbar-label:empty {
+  display: none;
+}
+
+@keyframes keyframes-scale-in {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes keyframes-scale-out {
+  0% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+/* Tab text — the panel's font and shadow */
+.tab-text {
+  font-family: "JetBrainsMono NF Light" !important;
+  font-weight: 300 !important;
+  font-size: 9pt !important;
+  color: #ffffff !important;
+  text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.9), 0px 1px 4px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Transparency settings — root/body cleared (incl. the opaque --lwt-accent-color
+   window backing), one tint on the toolbox so the alpha doesn't stack.
+   htmlNs| is required: the root is an HTML element, the default namespace is XUL. */
+htmlNs|html#main-window {
+  background-color: transparent !important;
+  background-image: none !important;
+  -moz-appearance: none !important;
+  --lwt-accent-color: transparent !important;
+  --lwt-accent-color-inactive: transparent !important;
+  --toolbox-background-color: transparent !important;
+  --toolbox-background-color-inactive: transparent !important;
+  --tabpanel-background-color: transparent !important;
+}
+
+htmlNs|body {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+#navigator-toolbox {
+  background-color: rgba(59, 66, 82, 0.7) !important; /* as the panel */
+  -moz-appearance: none !important;
+  background-image: none !important;
+}
+
+#titlebar,
+#toolbar-menubar,
+#TabsToolbar,
+#tabbrowser-tabs,
+#PersonalToolbar,
+#nav-bar {
+  background-color: transparent !important;
+  -moz-appearance: none !important;
+  background-image: none !important;
+}
+
+/* Page area backdrop (shows behind pages with no background of their own) */
+#tabbrowser-tabpanels,
+#appcontent,
+.browserContainer,
+#sidebar-box {
+  background-color: rgba(59, 66, 82, 0.7) !important;
+}
+
+/* Tabs styled like the panel's buttons: flat, top-rounded, transparent at rest,
+   white 10% on hover, solid slate when focused */
+#tabbrowser-tabs .tabbrowser-tab > .tab-stack > .tab-background {
+  filter: none !important;
+  margin-block: 0 !important;
+  min-height: 0 !important;
+  border-radius: 5px 5px 0 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  -moz-appearance: none !important;
+  background-image: none !important;
+  transition: background-color 100ms ease-in-out !important;
+}
+#tabbrowser-tabs .tabbrowser-tab > .tab-stack > .tab-content {
+  margin-block: 0 !important;
+  min-height: 0 !important;
+}
+#navigator-toolbox {
+  border-bottom: none !important;
+}
+#tabbrowser-tabs .tabbrowser-tab > .tab-stack > .tab-background::before,
+#tabbrowser-tabs .tabbrowser-tab > .tab-stack > .tab-background::after,
+#tabbrowser-tabs .tabbrowser-tab > .tab-stack > .tab-background:is([selected], [multiselected])::before,
+#tabbrowser-tabs .tabbrowser-tab > .tab-stack > .tab-background:is([selected], [multiselected])::after {
+  display: none !important;
+  content: none !important;
+  background-image: none !important;
+}
+
+/* 28px row, as high as the panel */
+htmlNs|html#main-window {
+  --tab-min-height: 28px !important;
+  --urlbar-min-height: 24px !important;
+  --urlbar-height: 24px !important;
+}
+#tabbrowser-tabs .tabbrowser-tab,
+#tabbrowser-tabs .tabbrowser-tab > .tab-stack {
+  min-height: 0 !important;
+  max-height: 28px !important;
+}
+#nav-bar {
+  --toolbarbutton-inner-padding: 6px !important;
+}
+htmlNs|html#main-window #urlbar-container {
+  padding-block: 2px !important;
+}
+
+#TabsToolbar .tabbrowser-tab > .tab-stack > .tab-background:not([selected], [multiselected]) {
+  background-color: transparent !important;
+}
+#TabsToolbar .tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected], [multiselected]) {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.tab-background[selected],
+.tab-background[multiselected] {
+  background-color: rgba(95, 103, 118, 1) !important;
+}
+
+.browser-toolbar {
+  -moz-appearance: none !important;
+}
+
+/* Mega bookmarks */
+#editBookmarkPanelContent {
+  min-width: 47em !important;
+}
+#editBMPanel_folderTree {
+  min-height: clamp(200px, 100vh - 380px, 820px) !important;
+}
+
+/* Blue line on bottom — on .tab-content which paints above .tab-background */
+#tabbrowser-tabs tab.tabbrowser-tab[selected] .tab-content,
+#tabbrowser-tabs tab.tabbrowser-tab[multiselected] .tab-content {
+  box-shadow: inset 0 -3px 0 0 #81a1c1 !important;
+}
+
+#tabbrowser-tabs tab.tabbrowser-tab[selected],
+#tabbrowser-tabs tab.tabbrowser-tab[multiselected] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Remove Tabs Carrot Dropdown and CSD spacing */
+#alltabs-button {
+  display: none !important;
+}
+
+.titlebar-spacer {
+  display: none;
+}
+
+/* Two Finger Swipe Theming */
+#historySwipeAnimationPreviousArrow,
+#historySwipeAnimationNextArrow {
+  --swipe-nav-icon-primary-color: #FFFFFF !important;
+  opacity: 0.75;
+}
+#swipe-nav-icon {
+  width: 3000%;
+  height: 3000%;
+}
+
+/* Tabs and address bar on one line; everything else in the toolbox (menu bar,
+   bookmarks, notifications) keeps a line of its own. Not with vertical tabs or
+   in popups, which have no tabs up here. */
+#navigator-toolbox:not([tabs-hidden]) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) clamp(640px, 37%, 1100px);
+  --toolbar-start-end-padding: 2px !important;
+}
+#navigator-toolbox:not([tabs-hidden]) > * {
+  grid-column: 1 / -1;
+  order: 1;
+}
+#navigator-toolbox:not([tabs-hidden]) > #toolbar-menubar {
+  order: -1;
+}
+#navigator-toolbox:not([tabs-hidden]) > #TabsToolbar {
+  grid-column: 1;
+  order: 0;
+  min-width: 0 !important;
+}
+#navigator-toolbox:not([tabs-hidden]) > #nav-bar {
+  grid-column: 2;
+  order: 0;
+  min-width: 0 !important;
+}
+
+/* The bar is dark in light mode too, so its text and icons have to be light */
+#navigator-toolbox {
+  color-scheme: dark !important;
+}
+
+/* URL bar corners match the tabs' 5px radius. Setting Firefox's own variables
+   keeps its open-dropdown handling (square seam, rounded dropdown bottom).
+   *|* because the URL bar is HTML and this file's default namespace is XUL. */
+*|*#urlbar {
+  --urlbar-border-radius: 5px !important;
+  --urlbar-background-border-radius: 5px !important;
+}
+
+/* Hide close button on tabs */
+.tab-close-button {
+  display: none !important;
+}
+
+/* Hide zoom button on tabs */
+#urlbar-zoom-button {
+  display: none !important;
+}
+
+/* Pinned tabs fix */
+#tabbrowser-tabs {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.tabbrowser-tab[pinned] {
+  position: static !important;
+  margin-left: 0 !important;
+}
+
+/* Ensure no space is reserved for the hidden elements */
+#unified-extensions-button,
+.unified-extensions-item-icon-stack,
+.unified-extensions-item-icon {
+  padding: 0 !important;
+  margin: 0 !important;
+}

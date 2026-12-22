@@ -1,6 +1,7 @@
 [
   "terminal.desktop",
   "file-browser-tui.desktop",
+  "firefox.desktop",
   "natvim.desktop",
   "native-tui.desktop"
 ]

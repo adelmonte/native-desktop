@@ -1,8 +1,8 @@
 # Maintainer: adelmonte
-# native-desktop, its defaults and its wallpapers: from a source tarball made with
+# native-desktop, its defaults, its wallpapers and its Firefox look: from a source tarball made with
 # git archive --prefix=native-desktop-$pkgver/ v$pkgver | gzip -n
 pkgbase=native-desktop
-pkgname=('native-desktop' 'native-desktop-defaults' 'native-backgrounds')
+pkgname=('native-desktop' 'native-desktop-defaults' 'native-backgrounds' 'native-desktop-firefox')
 pkgver=0.1.1
 pkgrel=1
 arch=('any')
@@ -39,7 +39,8 @@ package_native-desktop() {
                 'wlsunset: a warmer screen at night (svctrl enable wlsunset)'
                 'text_expander: expands abbreviations as you type'
                 'lanlink: phone and LAN machines'
-                'firefox: a web browser')
+                'firefox: a web browser'
+                'native-desktop-firefox: Firefox in the look of the desktop, for new profiles')
 }
 
 package_native-desktop-defaults() {
@@ -72,4 +73,15 @@ package_native-backgrounds() {
     install -Dm644 -t "$pkgdir/usr/share/backgrounds/native" backgrounds/*.png
     ln -s native-slate.png "$pkgdir/usr/share/backgrounds/native/default.png"
     install -Dm644 -t "$pkgdir/usr/share/licenses/native-backgrounds" LICENSE
+}
+
+package_native-desktop-firefox() {
+    pkgdesc="Firefox in the look of native-desktop, for new profiles (Lepton and native's own rules)"
+    license=('MPL-2.0')
+    depends=('firefox' 'ttf-jetbrains-mono-nerd')
+    cd "native-desktop-$pkgver/firefox"
+    install -dm755 "$pkgdir/usr"
+    cp -rT --no-preserve=ownership root "$pkgdir/usr"
+    install -Dm644 -t "$pkgdir/usr/share/licenses/native-desktop-firefox" LICENSE
+    install -Dm644 -t "$pkgdir/usr/share/doc/native-desktop-firefox" NOTICE CREDITS
 }

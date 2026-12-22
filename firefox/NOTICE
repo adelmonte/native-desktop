@@ -1,0 +1,14 @@
+native-desktop-firefox contains parts of Lepton (Firefox-UI-Fix),
+https://github.com/black7375/Firefox-UI-Fix, by black7375 and the people in
+CREDITS, under the Mozilla Public License 2.0 (LICENSE).
+
+From commit d800e21, 2026-10-18 (v8.7.6 and 9 commits), and changed:
+
+  unchanged   css/leptonChrome.css, css/leptonContent.css (built from src/ there)
+              and the icons those two use
+  changed     userChrome.css and userContent.css only import; the preferences of
+              its user.js are defaults in native-desktop-firefox.cfg
+  added       native.css, native-desktop's own rules
+  left out    everything else
+
+The files added here are under the MPL 2.0 too.
