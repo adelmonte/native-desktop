@@ -9,7 +9,7 @@ arch=('any')
 url='https://github.com/adelmonte/native-desktop'
 license=('GPL-3.0-or-later')
 source=("native-desktop-$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('4fd8e299d221fc00c7a1d7f5166e1ec750ac739f798dafa24ad262a4ba06d1ba')
 
 package_native-desktop() {
     pkgdesc="native's desktop: niri, panel, launcher and the programs around them"
