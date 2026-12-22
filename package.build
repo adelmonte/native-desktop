@@ -3,7 +3,7 @@
 # git archive --prefix=native-desktop-$pkgver/ v$pkgver | gzip -n
 pkgbase=native-desktop
 pkgname=('native-desktop' 'native-desktop-defaults' 'native-backgrounds' 'native-desktop-firefox')
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 arch=('any')
 url='https://github.com/adelmonte/native-desktop'
