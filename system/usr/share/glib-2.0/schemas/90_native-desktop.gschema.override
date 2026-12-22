@@ -1,6 +1,6 @@
 [org.gnome.desktop.interface]
 color-scheme='prefer-dark'
-icon-theme='native-desktop'
+icon-theme='Tela-nord-dark'
 cursor-theme='native-desktop-cursors'
 cursor-size=30
 font-name='JetBrainsMono NF Light 9'

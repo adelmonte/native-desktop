@@ -1,0 +1,9 @@
+The drawings are from the Tela icon theme by vinceliuice (Vince Liuice),
+https://github.com/vinceliuice/Tela-icon-theme, under GPL-3.0-only; see COPYING and AUTHORS.
+
+Changed here: cut down to the folders and places. In Tela-nord they are recoloured, the
+folder in Nord's blue (#81a1c1) and the sign on it dark (#222c31). The PNGs in
+Tela-nord-dark are drawn from the SVGs in Tela-nord, at 256 pixels.
+
+Every other icon comes from Papirus, which these themes inherit:
+https://github.com/PapirusDevelopmentTeam/papirus-icon-theme
