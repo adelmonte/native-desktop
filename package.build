@@ -11,7 +11,7 @@ url='https://github.com/adelmonte/native-desktop'
 license=('GPL-3.0-or-later')
 makedepends=('librsvg')
 source=("native-desktop-$pkgver.tar.gz")
-sha256sums=('d9f73eb6154562a6409814a37ed89d5e5aa47a08880da8304358fe671a528cd2')
+sha256sums=('a1faeda12b36241717dc1897c831caa597c81f0990a41f31b0cf5784317aadfb')
 
 build() {
     cd "native-desktop-$pkgver"
