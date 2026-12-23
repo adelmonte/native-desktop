@@ -4,7 +4,7 @@
 pkgbase=native-desktop
 pkgname=('native-desktop' 'native-desktop-defaults' 'native-desktop-icons' 'native-desktop-themes'
          'native-backgrounds' 'native-desktop-firefox')
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 arch=('any')
 url='https://github.com/adelmonte/native-desktop'
