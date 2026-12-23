@@ -5,5 +5,7 @@ Changed here: cut down to the folders and places. In Tela-nord they are recolour
 folder in Nord's blue (#81a1c1) and the sign on it dark (#222c31). The PNGs in
 Tela-nord-dark are drawn from the SVGs in Tela-nord, at 256 pixels.
 
+The desktop's icon (default-user-desktop.svg in Tela-nord) is Papirus's, in the same two colours.
+
 Every other icon comes from Papirus, which these themes inherit:
 https://github.com/PapirusDevelopmentTeam/papirus-icon-theme
