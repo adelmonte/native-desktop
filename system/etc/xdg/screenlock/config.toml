@@ -1,7 +1,7 @@
 # screenlock configuration for everyone; ~/.config/screenlock/config.toml replaces it.
 # Every key: /usr/share/doc/screenlock/config.example.toml
 
-time-format = "%y:%m:%d:%H:%M:%S"
+time-format = "%H:%M:%S"
 idle-hide = true
 idle-timeout = 5
 start-hidden = true
