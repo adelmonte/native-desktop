@@ -215,6 +215,7 @@ layout {
     }
 
     border {
+    on    // said, as this file is included: there a border is off otherwise
     width 3
 	active-color "#81a1c1"
 //    inactive-color "#4c566a"   // Nord gray
