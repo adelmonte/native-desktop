@@ -24,9 +24,9 @@ sed -i 's/^before-sleep/#&/' "$home/.config/idle-daemon/config.toml"
 cat >> "$home/.bash_profile" <<'EOF'
 
 # Start the desktop at login on the first console.
-if [ "$(tty)" = /dev/tty1 ] && command -v niri >/dev/null; then
+if [ "$(tty)" = /dev/tty1 ] && command -v native-desktop-session >/dev/null; then
     export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=niri XDG_SESSION_DESKTOP=niri
-    exec bus run niri --session
+    exec bus run native-desktop-session
 fi
 EOF
 chroot "$root" chown -R live: /home/live

@@ -1,0 +1,6 @@
+#!/bin/sh
+# `niri msg` or `compositor msg`, whichever is for the one that runs.
+case $NIRI_SOCKET in
+    */compositor.*) exec compositor msg "$@" ;;
+esac
+exec niri msg "$@"

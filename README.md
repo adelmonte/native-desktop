@@ -1,6 +1,6 @@
 # native-desktop
 
-The desktop of the native distribution: niri, panel, launcher, terminal and the
+The desktop of the native distribution: compositor, panel, launcher, terminal and the
 programs around them, with the settings they start with.
 
 Six packages come out of `package.build`:
@@ -22,17 +22,25 @@ Six packages come out of `package.build`:
 | `firefox/` | `/usr` | The Firefox look, see below. |
 | `live/` | not packaged | The live session: `live/setup ROOT` makes the user `live` in an installed root. |
 
-System-wide: niri (`/etc/niri/config.kdl`), fish
+System-wide: compositor and niri (`/etc/niri/config.kdl`), fish
 (`/usr/share/fish/vendor_conf.d/native-desktop.fish`), screenlock, fontconfig,
 GSettings defaults, the portal choice and the session's services
 (`/usr/lib/supervisor/user/`). Which services are enabled is per user, so that's in `skel/`.
 
-In `skel/`: panel, launcher favourites, terminal, file-browser-tui, idle-daemon,
+In `skel/`: `niri/config.kdl` with nothing but the `include` of that file, panel, launcher favourites, terminal, file-browser-tui, idle-daemon,
 notification-daemon, music-tui, xdg-desktop-portal-plain, GTK's `settings.ini`.
+
+## The compositor
+
+`native-desktop-session` starts `compositor`, which reads niri's config and draws with
+Vulkan. Where that finds no graphics card with Vulkan 1.3, it starts niri instead, with
+the same config. `/usr/lib/native-desktop/msg` is `compositor msg` or `niri msg`,
+whichever runs. To always have niri, put `niri --session` in place of
+`native-desktop-session` in `~/.bash_profile`.
 
 ## Change something as a user
 
-- niri: `~/.config/niri/config.kdl` with `include "/etc/niri/config.kdl"` and your changes below it.
+- windows, shortcuts, screens: `~/.config/niri/config.kdl`, below its `include "/etc/niri/config.kdl"`.
 - fish: `~/.config/fish/` as always; an empty `conf.d/native-desktop.fish` there turns all of this off.
 - more than one screen: Super+Ctrl+Left/Right goes to the next one, with Shift the column comes along.
 - services: `svctrl enable|disable <name>`.

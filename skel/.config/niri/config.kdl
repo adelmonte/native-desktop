@@ -1,0 +1,2 @@
+// The desktop's own settings. Yours go below and win.
+include "/etc/niri/config.kdl"

@@ -1,6 +1,6 @@
-// niri as native-desktop sets it up, for every user without a config of their own.
-// To change something, make ~/.config/niri/config.kdl with this line and your
-// changes below it; what you write there wins:
+// The desktop as native-desktop sets it up. compositor and niri both read it.
+// To change something, write it into ~/.config/niri/config.kdl, below this line;
+// what you write there wins:
 //     include "/etc/niri/config.kdl"
 // https://niri-wm.github.io/niri/
 
@@ -16,7 +16,7 @@ hotkey-overlay {
     skip-at-startup
 }
 
-// Screens: niri picks each one's mode and scale. `niri msg outputs` names them.
+// Screens: each one's mode and scale are picked for it. `compositor msg outputs` names them.
 //output "eDP-1" {
 //    mode "2880x1800"
 //    scale 1.5
@@ -269,7 +269,7 @@ binds {
     Super+L { spawn "screenlock"; }
     
     // Ctrl+Alt+X -> xkill equivalent
-	Ctrl+Alt+X { spawn "sh" "-c" "id=$(niri msg pick-window | grep '^Window ID' | cut -d' ' -f3 | tr -d ':'); [ -n \"$id\" ] && niri msg action close-window --id \"$id\""; }
+	Ctrl+Alt+X { spawn "sh" "-c" "id=$(/usr/lib/native-desktop/msg pick-window | grep '^Window ID' | cut -d' ' -f3 | tr -d ':'); [ -n \"$id\" ] && /usr/lib/native-desktop/msg action close-window --id \"$id\""; }
     
     // ============ MEDIA CONTROLS ============
     
@@ -310,7 +310,7 @@ binds {
     Alt+F11 { fullscreen-window; }
     
     // Ctrl+Shift+Q -> Close window
-    Ctrl+Shift+Q repeat=false { close-window; }
+    Ctrl+Shift+Q repeat=false cooldown-ms=250 { close-window; }
     
     // Ctrl+Alt+D -> Display Blank
     Ctrl+Alt+D { power-off-monitors; }

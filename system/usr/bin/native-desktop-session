@@ -1,0 +1,21 @@
+#!/bin/sh
+# Start the desktop on this console, inside `bus run`: with compositor, or with niri
+# where compositor finds no graphics card with Vulkan 1.3.
+
+awake() { cut -d. -f1 /proc/uptime; }
+
+if command -v compositor >/dev/null; then
+    dir=${XDG_CONFIG_HOME:-$HOME/.config}
+    if [ -e "$dir/compositor/config.kdl" ] || [ -e "$dir/niri/config.kdl" ]; then
+        set --
+    else
+        set -- --config /etc/niri/config.kdl
+    fi
+    begun=$(awake)
+    compositor --session "$@" && exit
+    status=$?
+    # After a while in use it isn't the graphics card.
+    [ $(($(awake) - begun)) -lt 10 ] && command -v niri >/dev/null || exit $status
+    echo "native-desktop-session: starting niri instead" >&2
+fi
+exec niri --session
