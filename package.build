@@ -11,7 +11,7 @@ url='https://github.com/nativelinux/native-desktop'
 license=('GPL-3.0-or-later')
 makedepends=('librsvg')
 source=("native-desktop-$pkgver.tar.gz")
-sha256sums=('9d1c39bbd2040448980f2a6ed147e1fb6a67ad5a498b12f5cbad675f9f4e6652')
+sha256sums=('ad188463b97fc0999ca6c396f751e75f24ea4f3a8550faaf6481cb8857c52bec')
 
 build() {
     cd "native-desktop-$pkgver"
