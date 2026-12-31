@@ -212,6 +212,19 @@ htmlNs|html#main-window {
   min-height: 0 !important;
   max-height: 28px !important;
 }
+/* A dragged tab is lifted out of the row (position: absolute), so the row no
+   longer stretches it — give it the row height itself */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[dragtarget] {
+  height: 28px !important;
+}
+/* Firefox's drag code shifts tabs by their box width and assumes no margins;
+   Lepton's -1px overlap made neighbours jump 2px. Same 2px gap, via padding. */
+#navigator-toolbox #TabsToolbar #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab {
+  margin-inline: 0 !important;
+}
+#navigator-toolbox #TabsToolbar #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([selected], [multiselected]) {
+  padding-inline: 1px !important;
+}
 #nav-bar {
   --toolbarbutton-inner-padding: 6px !important;
 }
@@ -334,7 +347,6 @@ htmlNs|html#main-window #urlbar-container {
 }
 
 .tabbrowser-tab[pinned] {
-  position: static !important;
   margin-left: 0 !important;
 }
 
